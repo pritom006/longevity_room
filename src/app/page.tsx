@@ -1,256 +1,186 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { ComingSoon } from "@/components/ComingSoon";
 import { CtaBand } from "@/components/CtaBand";
-import { Marquee } from "@/components/Marquee";
-import { MembershipCards } from "@/components/MembershipCards";
-import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
-import { Reviews } from "@/components/Reviews";
-import { SectionHead } from "@/components/SectionHead";
-import { ServiceCard, ServiceCardWide } from "@/components/ServiceCard";
+import { ServiceIndex } from "@/components/ServiceIndex";
 import { services } from "@/lib/services";
-import { reviews, site } from "@/lib/site";
+import { memberships, site } from "@/lib/site";
 
 const pillars = [
-  {
-    name: "Wellness",
-    text: "Restorative therapies designed to support relaxation, wellbeing and a healthier lifestyle.",
-    href: "/services#therapies",
-  },
-  {
-    name: "Longevity",
-    text: "Advanced assessments providing meaningful insights into your health, physical function and fitness.",
-    href: "/services#assessments",
-  },
-  {
-    name: "Aesthetics",
-    text: "A personalised approach to enhancing natural beauty, restoring confidence and ageing gracefully.",
-    href: "/services#aesthetics",
-  },
-  {
-    name: "Recovery",
-    text: "Heat, cold and body therapies designed to support physical recovery, ease tension and restore balance.",
-    href: "/services#therapies",
-  },
+  { name: "Wellness", text: "Restorative therapies for a calmer, healthier routine.", href: "/services#therapies" },
+  { name: "Recovery", text: "Heat, cold and body therapies that ease and restore.", href: "/services#therapies" },
+  { name: "Longevity", text: "Assessments that show how your body is really doing.", href: "/services#assessments" },
+  { name: "Aesthetics", text: "Nurse-led treatments for skin that ages gracefully.", href: "/services#aesthetics" },
 ];
 
 const expertise = [
   {
     title: "Pharmacist founded",
-    text: "Founded by a pharmacist and independent prescriber with over a decade of healthcare experience, bringing clinical knowledge to modern wellness.",
-    photo: { caption: "founder portrait", tone: "warm" as const },
-    link: { href: "/about", label: "About us" },
+    text: "Founded by a pharmacist and independent prescriber with over a decade of healthcare experience.",
   },
   {
     title: "Nurse-led aesthetics",
-    text: "Personalised aesthetic treatments delivered by an experienced nurse prescriber, with over 15 years of experience.",
-    photo: { caption: "nurse prescriber portrait", tone: "cool" as const },
-    link: { href: "/treatments/advanced-aesthetics", label: "Explore aesthetics" },
+    text: "Aesthetic treatments delivered by a nurse prescriber with more than 15 years of experience.",
   },
 ];
 
-const reasons = [
-  { name: "Clinical expertise", text: "Professional healthcare knowledge at the foundation of our approach." },
-  { name: "Advanced technology", text: "Carefully selected therapies and assessment technologies." },
-  { name: "Measurable health", text: "Understand your body and track meaningful changes over time." },
-  { name: "Long-term focus", text: "A philosophy centred on living well, performing well and ageing well." },
-  { name: "An exceptional setting", text: "A private wellness experience within the historic surroundings of Rossington Hall." },
-];
-
-const num = (i: number) => String(i + 1).padStart(2, "0");
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
 export default function HomePage() {
-  const grid = services.filter((s) => s.group !== "aesthetics");
-  const aesthetics = services.filter((s) => s.group === "aesthetics");
-
   return (
     <>
-      {/* Hero. The glow stands in for the full-width photo or video. */}
-      <section className="relative overflow-hidden bg-pitch">
-        <div className="hero-photo absolute inset-0" aria-hidden="true">
-          <div className="photo-glow hero-glow" />
-        </div>
-        <div className="wrap relative pt-[calc(var(--header-h)+40px)] pb-6 lg:pt-[250px]">
-          <div className="grid gap-10 lg:grid-cols-[1fr_300px] lg:items-end">
-            <div>
-              <p className="enter t-label">Private wellness &amp; longevity | {site.venue}</p>
-              <h1 className="enter t-h1 mt-7 max-w-[8em] [text-wrap:wrap]" style={d(100)}>
-                For the life ahead.
-              </h1>
-              <p className="enter t-h3 mt-8 font-display tracking-[0.06em] text-sage uppercase" style={d(200)}>
-                A refined approach to ageing well.
-              </p>
-              <p className="enter t-lead mt-6 max-w-[520px]" style={d(300)}>
-                Discover a premium wellness destination where modern science, restorative therapies and clinical
-                expertise come together.
-              </p>
-              <div className="enter mt-9 flex flex-col gap-4 sm:flex-row" style={d(400)}>
-                <Button href="/booking">Book an experience</Button>
-                <Button href="/memberships" variant="secondary">
-                  Explore memberships
-                </Button>
-              </div>
-            </div>
-            <div className="enter rounded-brand bg-cream p-7 text-forest shadow-[var(--shadow-large)]" style={d(1500)}>
-              <p className="t-label !text-forest/80">Our belief</p>
-              <p className="mt-3 font-display text-[20px] leading-[27px] tracking-[0.06em] uppercase">{site.belief}</p>
+      {/* Opening: one photograph, one line, one action. */}
+      <section className="bg-night p-2 md:p-3">
+        <div className="frame flex min-h-[calc(100svh-16px)] flex-col justify-end md:min-h-[calc(100svh-24px)]">
+          <div className="hero-photo absolute inset-0" aria-hidden="true">
+            <div className="hero-drift graded absolute inset-0">
+              <Image src="/photos/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
             </div>
           </div>
-          <p className="photo-caption !static mt-14 lg:mt-24">
-            Full-width photo or video: Rossington Hall and the treatment rooms, lit low
-          </p>
+          <div className="frame-shade" aria-hidden="true" />
+
+          <div className="relative px-5 pt-[calc(var(--header-h)+48px)] pb-6 md:px-[clamp(32px,7.5vw,108px)] md:pb-9">
+            <div className="grid gap-9 lg:grid-cols-[1fr_450px] lg:items-end lg:gap-16">
+              <div>
+                <p className="enter t-label !text-cream/80">Private wellness &amp; longevity at {site.venue}</p>
+                <h1 className="enter t-h1 mt-5 lg:mt-7" style={d(120)}>
+                  <span className="block">For the</span>
+                  <span className="block">life ahead.</span>
+                </h1>
+              </div>
+              <div className="enter lg:pb-3" style={d(320)}>
+                <p className="t-lead text-cream/90">
+                  Restorative therapies, measurable health insight and clinical expertise, brought together in one
+                  private setting.
+                </p>
+                <div className="mt-7 flex flex-col gap-4 sm:flex-row">
+                  <Button href="/booking">Book an experience</Button>
+                  <Button href="/memberships" variant="secondary">
+                    Memberships
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <ul
+              className="enter mt-10 grid grid-cols-2 border-t border-cream/25 lg:mt-14 lg:grid-cols-4"
+              style={d(520)}
+            >
+              {pillars.map((p) => (
+                <li key={p.name} className="border-cream/25 pt-5 pr-5 pb-2 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+                  <Link href={p.href} className="group block">
+                    <span className="font-display text-[22px] leading-7 text-cream">{p.name}</span>
+                    <span className="mt-1 hidden text-[15px] leading-[22px] text-cream/70 transition-colors duration-200 group-hover:text-cream sm:block">
+                      {p.text}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <Marquee />
-
-      <section aria-labelledby="intro-heading" className="section bg-night">
-        <div className="wrap">
-          <Reveal className="mx-auto max-w-[860px] lg:text-center">
-            <p className="t-label">{site.name}</p>
-            <h2 id="intro-heading" className="t-h2 mt-5">
-              A more considered approach to health.
+      {/* What we believe. */}
+      <section aria-labelledby="intro-heading" className="bg-cream text-forest">
+        <div className="wrap py-24 lg:py-44">
+          <Reveal className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
+            <h2 id="intro-heading" className="t-page !text-forest">
+              Health should be proactive, not reactive.
             </h2>
-            <p className="t-lead mt-7">At The Longevity Room, we believe health should be proactive, not reactive.</p>
-            <p className="t-lead mt-4">
-              Combining advanced wellness therapies, measurable health insights and clinical knowledge, we help you take
-              a more intentional approach to how you feel, perform and age.
-            </p>
-            <p className="mt-8 border-t border-[var(--line)] pt-6 text-[15px] leading-6 text-sage">
-              Set within the historic surroundings of Rossington Hall.
-            </p>
+            <div className="lg:pt-4">
+              <p className="t-lead text-forest/85">
+                Combining advanced wellness therapies, measurable health insights and clinical knowledge, we help you
+                take a more intentional approach to how you feel, perform and age.
+              </p>
+              <p className="mt-6 text-forest/70">Set within the historic surroundings of Rossington Hall, Doncaster.</p>
+              <Link href="/about" className="t-link mt-9 !text-forest">
+                About The Longevity Room
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section aria-labelledby="pillars-heading" className="section bg-forest">
+      {/* Everything on offer, as one list. */}
+      <section aria-labelledby="services-heading" className="section bg-night">
         <div className="wrap">
-          <SectionHead label="Our approach" id="pillars-heading" title="Four pillars. One purpose." />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
-            {pillars.map((p, i) => (
-              <li key={p.name}>
-                <Reveal delay={i * 120} duration={500} className="h-full">
-                  <article className="card card-hover h-full bg-night p-8">
-                    <p className="t-num">{num(i)}</p>
-                    <h3 className="t-h3 mt-7">{p.name}</h3>
-                    <p className="t-small mt-3">{p.text}</p>
-                    <div className="mt-6 border-t border-[var(--line)] pt-5">
-                      <Link href={p.href} className="t-link card-cover" aria-label={`Explore ${p.name.toLowerCase()}`}>
-                        Explore
-                      </Link>
-                    </div>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="expertise-heading" className="section bg-night">
-        <div className="wrap">
-          <SectionHead label="Clinical expertise" id="expertise-heading" title="Science-led. Personally considered." />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:gap-7">
-            {expertise.map((e, i) => (
-              <Reveal key={e.title} delay={i * 100} className="h-full">
-                <article className="card card-hover h-full bg-forest">
-                  <Photo caption={e.photo.caption} tone={e.photo.tone} className="h-[220px] lg:h-[320px]" />
-                  <div className="p-7 lg:p-9">
-                    <h3 className="t-h3">{e.title}</h3>
-                    <p className="mt-3">{e.text}</p>
-                    <div className="mt-6 border-t border-[var(--line)] pt-5">
-                      <Link href={e.link.href} className="t-link card-cover">
-                        {e.link.label}
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+          <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2 id="services-heading" className="t-h2 max-w-[13em]">
+              Therapies, assessments and aesthetics.
+            </h2>
+            <Link href="/services" className="t-link self-start lg:mb-3 lg:self-auto">
+              See all services
+            </Link>
+          </Reveal>
+          <div className="mt-14 lg:mt-20">
+            <ServiceIndex services={services} />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="featured-heading" className="section bg-forest">
-        <div className="wrap">
-          <SectionHead
-            label="Featured treatments &amp; assessments"
-            id="featured-heading"
-            title="Discover your wellness experience."
-          />
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-7">
-            {grid.map((s, i) => (
-              <li key={s.slug}>
-                <Reveal delay={(i % 3) * 100} className="h-full">
-                  <ServiceCard service={s} />
-                </Reveal>
-              </li>
-            ))}
-            {aesthetics.map((s) => (
-              <li key={s.slug} className="md:col-span-2 lg:col-span-3">
-                <Reveal>
-                  <ServiceCardWide service={s} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 lg:mt-12 lg:text-center">
-            <Button href="/services" variant="secondary" className="w-full sm:w-auto">
-              Explore all services
-            </Button>
+      {/* Who is behind it. */}
+      <section aria-labelledby="expertise-heading" className="bg-night px-2 md:px-3">
+        <div className="frame">
+          <div className="graded absolute inset-0" aria-hidden="true">
+            <Image src="/photos/valley.jpg" alt="" fill sizes="100vw" className="object-cover" />
+          </div>
+          <div className="frame-shade frame-shade-deep" aria-hidden="true" />
+          <div className="relative px-5 pt-40 pb-10 md:px-[clamp(32px,7.5vw,108px)] lg:pt-72 lg:pb-16">
+            <Reveal>
+              <h2 id="expertise-heading" className="t-page max-w-[11em]">
+                Science-led. Personally considered.
+              </h2>
+            </Reveal>
+            <dl className="mt-12 grid gap-x-16 border-t border-cream/25 md:grid-cols-2 lg:mt-20 lg:max-w-[900px]">
+              {expertise.map((e) => (
+                <div key={e.title} className="pt-6 pb-4">
+                  <dt className="font-display text-[24px] leading-8 text-cream">{e.title}</dt>
+                  <dd className="mt-2 text-cream/75">{e.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      <ComingSoon />
-
-      <section aria-labelledby="why-heading" className="section bg-forest">
-        <div className="wrap">
-          <SectionHead label="Why The Longevity Room?" id="why-heading" title="Beyond conventional wellness." />
-          <ol className="mt-10 grid sm:grid-cols-2 sm:gap-x-6 lg:mt-14 lg:grid-cols-5">
-            {reasons.map((r, i) => (
-              <li key={r.name}>
-                <Reveal delay={i * 120} duration={500} className="h-full border-t border-[var(--line)] pt-9 pb-8 lg:pb-0">
-                  <p className="t-num">{num(i)}</p>
-                  <h3 className="t-h3 mt-6 lg:text-[21px] lg:leading-7">{r.name}</h3>
-                  <p className="t-small mt-3">{r.text}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="memberships-heading" className="section bg-cream text-forest">
-        <div className="wrap">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <SectionHead label="Memberships" id="memberships-heading" title="Make wellness a way of life." onCream />
-              <p className="t-lead mt-5 max-w-[580px] text-forest/85">
-                A consistent approach to your health, not simply an occasional experience.
-              </p>
-            </div>
-            <Button href="/memberships" variant="dark" className="hidden lg:inline-flex">
-              Explore memberships
-            </Button>
+      {/* Memberships. */}
+      <section aria-labelledby="memberships-heading" className="bg-night px-2 pt-2 md:px-3 md:pt-3">
+        <div className="rounded-[6px] bg-cream text-forest">
+          <div className="wrap py-24 lg:py-40">
+            <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <h2 id="memberships-heading" className="t-h2 !text-forest">
+                  Make wellness a way of life.
+                </h2>
+                <p className="t-lead mt-4 max-w-[520px] text-forest/80">
+                  A consistent approach to your health, not simply an occasional experience.
+                </p>
+              </div>
+              <Button href="/memberships" variant="dark" className="self-start lg:self-auto">
+                Explore memberships
+              </Button>
+            </Reveal>
+            <ul className="mt-14 grid border-t border-forest/20 lg:mt-20 lg:grid-cols-3">
+              {memberships.map((m) => (
+                <li
+                  key={m.id}
+                  className="border-b border-forest/20 py-8 lg:border-b-0 lg:border-l lg:px-9 lg:py-10 lg:first:border-l-0 lg:first:pl-0"
+                >
+                  <Link href={`/memberships#${m.id}`} className="group block">
+                    <h3 className="t-page !text-forest">{m.name}</h3>
+                    <p className="mt-5 max-w-[320px] text-forest/80">{m.text}</p>
+                    <span className="t-link mt-8 !text-forest group-hover:bg-[length:100%_1px]">View membership</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="mt-10 lg:mt-14">
-            <MembershipCards />
-          </div>
-          <Button href="/memberships" variant="dark" className="mt-7 w-full lg:hidden">
-            Explore memberships
-          </Button>
         </div>
       </section>
 
-      <section aria-labelledby="reviews-heading" className="section bg-night">
-        <div className="wrap">
-          <Reviews reviews={reviews} />
-        </div>
-      </section>
-
+      <div className="h-2 bg-night md:h-3" />
       <CtaBand />
     </>
   );

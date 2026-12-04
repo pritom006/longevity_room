@@ -1,19 +1,20 @@
 import Image from "next/image";
 
 type Props = {
-  /** What the picture should show. Displayed in the slot until the real photo is supplied. */
+  /** What the picture should show. Displayed in the slot until a photo is supplied. */
   caption: string;
   tone?: "warm" | "cool";
   className?: string;
-  /** Set once the client supplies the photo: the slot then shows it in place of the glow. */
+  /** Path of the photograph, e.g. /photos/cold-plunge.jpg. Without it the slot shows a soft placeholder. */
   src?: string;
   alt?: string;
   sizes?: string;
+  priority?: boolean;
   /** The contact page slot is a map, not a photo. */
   prefix?: string;
 };
 
-/** Photo slot. Shows the design's low, glowing placeholder until `src` is set. */
+/** Photo slot. Every photograph takes the same green grade so the set reads as one. */
 export function Photo({
   caption,
   tone = "warm",
@@ -21,13 +22,14 @@ export function Photo({
   src,
   alt = "",
   sizes = "(min-width: 1024px) 40vw, 100vw",
+  priority = false,
   prefix = "Photo: ",
 }: Props) {
   return (
     <div className={`photo ${className}`}>
-      <div className="photo-zoom">
+      <div className={`photo-zoom ${src ? "graded" : ""}`}>
         {src ? (
-          <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
         ) : (
           <div className={`photo-glow glow-${tone}`} aria-hidden="true" />
         )}

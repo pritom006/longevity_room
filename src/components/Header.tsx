@@ -90,7 +90,7 @@ export function Header() {
               <Link
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="block border-b border-[var(--line)] py-5 font-display text-[30px] leading-9 tracking-[0.06em] text-cream uppercase"
+                className="block border-b border-[var(--line)] py-5 font-display text-[30px] leading-9 text-cream"
               >
                 {item.label}
               </Link>

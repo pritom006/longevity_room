@@ -27,7 +27,7 @@ export default function MembershipsPage() {
         label="Memberships"
         title="Make wellness a way of life."
         intro="A consistent approach to your health, not simply an occasional experience."
-        photo={{ caption: "members in the lounge" }}
+        photo={{ caption: "members in the lounge", src: "/photos/water.jpg" }}
       >
         <Button href="/contact?topic=Memberships">Become a member</Button>
       </PageHero>

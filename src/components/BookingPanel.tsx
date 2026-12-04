@@ -37,7 +37,7 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
                   className={`flex min-h-[56px] w-full items-center rounded-brand border px-[18px] text-left text-[15px] leading-6 transition-colors duration-150 ${
                     on
                       ? "border-cream bg-cream font-normal text-night"
-                      : "border-[var(--line)] text-cream/75 hover:border-amber hover:text-cream"
+                      : "border-[var(--line)] text-cream/75 hover:border-cream hover:text-cream"
                   }`}
                 >
                   {o.name}
@@ -61,7 +61,7 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
         ) : (
           <div className="mt-6 grid min-h-[320px] place-items-center rounded-brand border border-dashed border-sage/55 bg-night px-6 py-12 text-center">
             <div>
-              <p className="t-h3 font-display tracking-[0.06em] text-cream uppercase">The Cliniko calendar appears here</p>
+              <p className="t-h3 font-display text-cream">The Cliniko calendar appears here</p>
               <p className="mx-auto mt-3 max-w-[400px] text-[15px] leading-6 text-sage">
                 Live availability, the health questionnaire and payment are handled by the clinic’s Cliniko booking
                 system, shown inside this panel.

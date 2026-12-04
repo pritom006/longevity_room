@@ -59,7 +59,7 @@ export default async function TreatmentPage({ params }: Props) {
         label={s.pillar}
         title={s.name}
         intro={s.summary}
-        photo={{ caption: s.photo.caption, tone: s.photo.tone }}
+        photo={{ caption: s.photo.caption, tone: s.photo.tone, src: `/photos/${s.slug}.jpg` }}
       >
         <Button href={`/booking?treatment=${s.slug}`}>Book {s.name}</Button>
       </PageHero>
@@ -73,7 +73,7 @@ export default async function TreatmentPage({ params }: Props) {
                 className="border-b border-[var(--line)] px-7 py-8 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0 lg:px-[60px] lg:py-14"
               >
                 <dt className="t-label">{f.label}</dt>
-                <dd className="t-h3 mt-5 font-display tracking-[0.06em] text-cream uppercase lg:mt-16">{f.value}</dd>
+                <dd className="t-h3 mt-5 font-display text-cream lg:mt-16">{f.value}</dd>
               </div>
             ))}
           </dl>

@@ -19,7 +19,7 @@ export default function TermsPage() {
     >
       <p>
         If you have a question in the meantime, please{" "}
-        <Link href="/contact" className="text-cream underline decoration-amber underline-offset-4">
+        <Link href="/contact" className="text-cream underline decoration-sage underline-offset-4">
           get in touch
         </Link>
         .

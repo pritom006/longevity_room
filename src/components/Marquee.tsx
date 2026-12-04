@@ -10,11 +10,11 @@ export function Marquee() {
           <Link
             href={`/treatments/${s.slug}`}
             tabIndex={hidden ? -1 : undefined}
-            className="px-6 py-[22px] font-display text-[17px] leading-7 tracking-[0.06em] whitespace-nowrap text-cream uppercase transition-colors duration-150 hover:text-amber md:px-10 md:text-[20px]"
+            className="px-6 py-[22px] font-display text-[17px] leading-7 tracking-[0.06em] whitespace-nowrap text-cream uppercase transition-colors duration-150 md:px-10 md:text-[20px]"
           >
             {s.name}
           </Link>
-          <span className="size-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+          <span className="size-1.5 shrink-0 rounded-full bg-sage" aria-hidden="true" />
         </li>
       ))}
     </ul>

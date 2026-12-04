@@ -8,10 +8,10 @@ export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
       <JsonLd data={faqSchema(faqs)} />
       {faqs.map((f, i) => (
         <details key={f.q} open={i === 0} className="faq border-b border-[var(--line)]">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[18px] leading-7 font-normal text-cream transition-colors duration-150 hover:text-amber [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[18px] leading-7 font-normal text-cream transition-colors duration-150 hover:text-cream [&::-webkit-details-marker]:hidden">
             {f.q}
             <svg
-              className="faq-icon shrink-0 text-amber"
+              className="faq-icon shrink-0 text-sage"
               width="12"
               height="12"
               viewBox="0 0 12 12"

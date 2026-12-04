@@ -24,7 +24,7 @@ export default function ServicesPage() {
         label="Services"
         title="Discover your wellness experience."
         intro="Heat, cold and body therapies, health and fitness assessments, and nurse-led aesthetics, all at Rossington Hall."
-        photo={{ caption: "treatment room" }}
+        photo={{ caption: "treatment room", src: "/photos/contrast-therapy.jpg" }}
       >
         <Button href="/booking">Book an experience</Button>
       </PageHero>

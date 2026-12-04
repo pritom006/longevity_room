@@ -49,7 +49,7 @@ export default function AboutPage() {
           <p id="belief-heading" className="t-label !text-forest/75">
             Our belief
           </p>
-          <p className="t-page mt-6 max-w-[14em] font-display tracking-[0.06em] uppercase">{site.belief}</p>
+          <p className="t-page mt-6 max-w-[14em] font-display">{site.belief}</p>
         </Reveal>
       </section>
 

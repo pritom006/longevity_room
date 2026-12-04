@@ -31,7 +31,7 @@ export function Footer() {
     <footer className="border-t border-[var(--line)] bg-night text-[15px] leading-6">
       <div className="wrap pt-16 pb-10 lg:pt-24">
         <Reveal>
-          <p className="t-h2 font-display tracking-[0.06em] text-cream uppercase">{site.belief}</p>
+          <p className="t-h2 font-display text-cream">{site.belief}</p>
         </Reveal>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-[1.5fr_1fr_1fr_0.85fr]">

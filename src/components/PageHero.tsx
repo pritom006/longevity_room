@@ -14,7 +14,7 @@ export function PageHero({
   label: string;
   title: string;
   intro: string;
-  photo?: { caption: string; tone?: "warm" | "cool" };
+  photo?: { caption: string; tone?: "warm" | "cool"; src?: string };
   children?: React.ReactNode;
 }) {
   return (
@@ -41,7 +41,7 @@ export function PageHero({
         </div>
         {photo && (
           <div className="hero-photo">
-            <Photo caption={photo.caption} tone={photo.tone} className="card h-[300px] lg:h-[440px]" />
+            <Photo caption={photo.caption} tone={photo.tone} src={photo.src} priority className="card h-[320px] lg:h-[520px]" />
           </div>
         )}
       </div>

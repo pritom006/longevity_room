@@ -61,8 +61,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: -0.012em;
     color: var(--color-cream);
     text-wrap: balance;
   }
@@ -107,20 +106,22 @@
   /* ── Type ───────────────────────────────────────────────── */
 
   .t-h1 {
-    font-size: clamp(46px, 5.84vw, 84px);
-    line-height: 1.06;
+    font-size: clamp(54px, 9.2vw, 148px);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
   }
   .t-page {
-    font-size: clamp(38px, 4.45vw, 64px);
-    line-height: 1.1;
+    font-size: clamp(40px, 5.6vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .t-h2 {
-    font-size: clamp(30px, 2.78vw, 40px);
-    line-height: 1.2;
+    font-size: clamp(32px, 3.9vw, 58px);
+    line-height: 1.08;
   }
   .t-h3 {
-    font-size: 21px;
-    line-height: 27px;
+    font-size: 24px;
+    line-height: 29px;
   }
   .t-statement {
     font-family: var(--font-sans);
@@ -129,7 +130,7 @@
     line-height: 29px;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: var(--color-amber);
+    color: var(--color-cream);
   }
   .t-lead {
     font-size: 18px;
@@ -153,12 +154,12 @@
     font-size: 18px;
     line-height: 1;
     letter-spacing: 0.06em;
-    color: var(--color-amber);
+    color: var(--color-sage);
   }
   @media (min-width: 1024px) {
     .t-h3 {
-      font-size: 24px;
-      line-height: 31px;
+      font-size: 28px;
+      line-height: 33px;
     }
     .t-lead {
       font-size: 20px;
@@ -175,11 +176,13 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--color-cream);
-    transition: color 150ms ease-out;
+    padding-bottom: 5px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 350ms ease-out;
   }
   .t-link:hover,
   .card-hover:hover .t-link {
-    color: var(--color-amber);
+    background-size: 100% 1px;
   }
 
   /* ── Buttons: lift 2px with a deeper shadow, press returns to rest ── */
@@ -198,6 +201,7 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     text-align: center;
+    white-space: nowrap;
     transition:
       transform 150ms ease-out,
       box-shadow 150ms ease-out,
@@ -254,7 +258,7 @@
   }
   .card-hover:hover,
   .card-hover:focus-within {
-    border-color: var(--color-amber);
+    border-color: rgb(239 228 214 / 0.55);
   }
   @media (hover: hover) {
     .card-hover:hover {
@@ -291,7 +295,7 @@
     animation: glow 6s ease-in-out infinite alternate;
   }
   .glow-warm {
-    --glow: rgb(196 154 92 / 0.58);
+    --glow: rgb(239 228 214 / 0.2);
   }
   .glow-cool {
     --glow: rgb(138 154 134 / 0.5);
@@ -332,6 +336,90 @@
     line-height: 19px;
     letter-spacing: 0.04em;
     color: rgb(138 154 134 / 0.9);
+  }
+
+  /* Photographs take one green grade, so stand-ins and real photos sit in the brand palette. */
+  .graded img {
+    filter: grayscale(0.8) contrast(1.06);
+  }
+  .graded-lift img {
+    filter: grayscale(0.8) brightness(1.2) contrast(1.05);
+  }
+  .graded::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #2d4230;
+    mix-blend-mode: color;
+    opacity: 0.66;
+    pointer-events: none;
+  }
+  /* Rounded frame that holds a full-bleed photograph with type over it. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--color-pitch);
+    isolation: isolate;
+  }
+  .frame-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(12 15 12 / 0.92) 0%, rgb(12 15 12 / 0.35) 45%, rgb(12 15 12 / 0.25) 100%);
+  }
+  /* For pale photographs: a deeper, even shade so the type holds everywhere. */
+  .frame-shade-deep {
+    background: linear-gradient(to top, rgb(12 15 12 / 0.9) 0%, rgb(12 15 12 / 0.58) 50%, rgb(12 15 12 / 0.5) 100%);
+  }
+  /* The hero photograph drifts and grows a little as the page scrolls away. */
+  @keyframes drift {
+    to {
+      transform: scale(1.14) translateY(5%);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-drift {
+        animation: drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+
+  /* ── Service index: the row under the pointer stays lit, its photograph fades in beside the list ── */
+
+  .svc-row {
+    transition: opacity 250ms ease-out;
+  }
+  .svc-arrow {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition:
+      opacity 250ms ease-out,
+      transform 250ms ease-out;
+  }
+  .svc-row:hover .svc-arrow,
+  .svc-row:focus-visible .svc-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .svc-list:hover .svc-row:not(:hover) {
+      opacity: 0.4;
+    }
+  }
+  .svc-img {
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 600ms ease-out,
+      transform 1400ms ease-out;
+  }
+  .svc-img[data-on="true"] {
+    opacity: 1;
+    transform: none;
   }
 
   /* ── Load-in: slide up 24px and fade, 700ms, 100ms apart (set --d) ── */
@@ -525,6 +613,10 @@
   }
   .band {
     overflow-x: auto;
+  }
+  .svc-img,
+  .svc-arrow {
+    transform: none;
   }
   .btn:hover,
   .btn:active,

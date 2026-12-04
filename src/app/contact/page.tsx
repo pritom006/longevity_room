@@ -75,12 +75,12 @@ export default function ContactPage() {
             {site.phone || site.email ? (
               <p className={value}>
                 {site.phone && (
-                  <a href={`tel:${site.phone}`} className="block transition-colors duration-150 hover:text-amber">
+                  <a href={`tel:${site.phone}`} className="block transition-colors duration-150 hover:text-cream">
                     {site.phone}
                   </a>
                 )}
                 {site.email && (
-                  <a href={`mailto:${site.email}`} className="block transition-colors duration-150 hover:text-amber">
+                  <a href={`mailto:${site.email}`} className="block transition-colors duration-150 hover:text-cream">
                     {site.email}
                   </a>
                 )}

@@ -24,7 +24,8 @@ export function ServiceCard({ service }: { service: Service }) {
       <Photo
         caption={service.photo.caption}
         tone={service.photo.tone}
-        className="h-[200px]"
+        src={`/photos/${service.slug}.jpg`}
+        className="h-[240px]"
         sizes="(min-width: 1024px) 30vw, 100vw"
       />
       <div className="p-7">
@@ -50,6 +51,7 @@ export function ServiceCardWide({ service }: { service: Service }) {
       <Photo
         caption={service.photo.caption}
         tone={service.photo.tone}
+        src={`/photos/${service.slug}.jpg`}
         className="h-[160px] sm:h-full sm:min-h-[220px]"
         sizes="220px"
       />
