@@ -1,6 +1,6 @@
 import { BookingPanel } from "@/components/BookingPanel";
 import { PageHero } from "@/components/PageHero";
-import { services } from "@/lib/services";
+import { services, type Group } from "@/lib/services";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,6 +10,9 @@ export const metadata = pageMetadata({
     "Book a treatment or assessment at The Longevity Room, Rossington Hall. Choose a service, pick a time and answer a few health questions.",
   path: "/booking",
 });
+
+/** Enquiry form topic for a booking request, by kind of service. */
+const topics: Record<Group, string> = { therapy: "Treatments", assessment: "Assessments", aesthetics: "Aesthetics" };
 
 export default function BookingPage() {
   return (
@@ -22,7 +25,10 @@ export default function BookingPage() {
       />
       <section aria-label="Booking steps" className="wrap pb-20 lg:pb-32">
         <div className="enter" style={{ ["--d" as string]: "300ms" }}>
-          <BookingPanel options={services.map((s) => ({ slug: s.slug, name: s.name }))} clinikoUrl={site.clinikoBookingUrl} />
+          <BookingPanel
+            options={services.map((s) => ({ slug: s.slug, name: s.name, topic: topics[s.group], clinikoUrl: s.clinikoUrl }))}
+            clinikoUrl={site.clinikoBookingUrl}
+          />
         </div>
       </section>
     </>

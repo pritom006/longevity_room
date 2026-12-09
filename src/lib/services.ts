@@ -23,6 +23,12 @@ export type Service = {
   /** Leave null until the client confirms. */
   duration: string | null;
   price: string | null;
+  /**
+   * Cliniko booking link for this one appointment type, so choosing it on the
+   * booking page opens its calendar directly. Without it the booking page
+   * shows the clinic's general Cliniko booking link.
+   */
+  clinikoUrl?: string;
   /** What to expect, in order. */
   steps: string[];
   feel: { title: string; text: string };

@@ -17,10 +17,18 @@ export function MembershipCards({ page = false }: { page?: boolean }) {
             >
               <h3 className="t-statement">{m.name}</h3>
               <p className="t-lead mt-4 text-cream/85">{m.text}</p>
-              {page && <p className="mt-3 text-[15px] leading-6 text-sage">What is included and pricing: to be confirmed.</p>}
+              {page && m.includes && m.includes.length > 0 && (
+                <ul className="mt-5 space-y-1.5 text-[15px] leading-6 text-cream/80">
+                  {m.includes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-auto pt-6">
-                <div className="flex items-center justify-between gap-4 border-t border-[var(--line)] pt-5">
-                  <span className="text-[14px] leading-[22px] text-sage">Details to be confirmed</span>
+                <div
+                  className={`flex items-center gap-4 border-t border-[var(--line)] pt-5 ${m.price ? "justify-between" : "justify-end"}`}
+                >
+                  {m.price && <span className="text-[15px] leading-6 text-cream">{m.price}</span>}
                   <Link
                     href={page ? "/contact?topic=Memberships" : `/memberships#${m.id}`}
                     className="t-link card-cover shrink-0"

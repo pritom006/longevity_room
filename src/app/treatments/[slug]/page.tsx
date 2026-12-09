@@ -42,11 +42,14 @@ export default async function TreatmentPage({ params }: Props) {
   if (!s) notFound();
 
   const more = related(s);
-  const facts = [
-    { label: "Session length", value: s.duration ?? "To be confirmed" },
-    { label: "Price", value: s.price ?? "To be confirmed" },
-    { label: "Where", value: site.venue },
-  ];
+  // Length and price appear once confirmed. With neither known, the band is left out
+  // rather than showing a lone "Where" (the venue is already in the page intro).
+  const known = [
+    s.duration && { label: "Session length", value: s.duration },
+    s.price && { label: "Price", value: s.price },
+  ].filter((f): f is { label: string; value: string } => Boolean(f));
+  const facts = known.length ? [...known, { label: "Where", value: site.venue }] : [];
+  const cols = facts.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
   return (
     <>
@@ -64,21 +67,23 @@ export default async function TreatmentPage({ params }: Props) {
         <Button href={`/booking?treatment=${s.slug}`}>Book {s.name}</Button>
       </PageHero>
 
-      <div className="wrap -mt-6 lg:-mt-10">
-        <Reveal>
-          <dl className="card grid bg-forest sm:grid-cols-3">
-            {facts.map((f) => (
-              <div
-                key={f.label}
-                className="border-b border-[var(--line)] px-7 py-8 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0 lg:px-[60px] lg:py-14"
-              >
-                <dt className="t-label">{f.label}</dt>
-                <dd className="t-h3 mt-5 font-display text-cream lg:mt-16">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
+      {facts.length > 0 && (
+        <div className="wrap -mt-6 lg:-mt-10">
+          <Reveal>
+            <dl className={`card grid bg-forest ${cols}`}>
+              {facts.map((f) => (
+                <div
+                  key={f.label}
+                  className="border-b border-[var(--line)] px-7 py-8 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0 lg:px-[60px] lg:py-14"
+                >
+                  <dt className="t-label">{f.label}</dt>
+                  <dd className="t-h3 mt-5 font-display text-cream lg:mt-16">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      )}
 
       <section aria-labelledby="expect-heading" className="section">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-20">

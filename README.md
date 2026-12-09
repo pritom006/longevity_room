@@ -43,10 +43,19 @@ Empty fields in `site.ts` (address, phone and so on) are hidden from the page **
 ## Environment variables (set these in hosting, e.g. Vercel)
 
 ```
-NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com       # required for correct canonical URLs and sitemap
+NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com       # the final domain; also switches on Google indexing
 NEXT_PUBLIC_CLINIKO_BOOKING_URL=https://xxx.cliniko.com/bookings   # turns on the embedded booking
 NEXT_PUBLIC_GOOGLE_VERIFICATION=xxxxxxxx              # Search Console verification code
+RESEND_API_KEY=re_xxxxxxxx                            # enquiry form: sends each enquiry by email
+CONTACT_TO_EMAIL=hello@yourdomain.com                 # enquiry form: the inbox that receives enquiries
+CONTACT_FROM_EMAIL="The Longevity Room <enquiries@yourdomain.com>"  # enquiry form: sender on a domain verified in Resend
 ```
+
+- **Indexing**: until `NEXT_PUBLIC_SITE_URL` is set, every page carries `noindex`, so the temporary Vercel address is never indexed by Google.
+- **Booking**: with no Cliniko link the booking page turns step 2 into a booking request that goes through the enquiry form. A service can also carry its own `clinikoUrl` in `src/lib/services.ts`, so choosing it opens that appointment type's calendar.
+- **Enquiry form**: posts to `/api/contact`. Without the three Resend variables it opens the visitor's email app if `site.email` is set, and otherwise says online enquiries are not switched on yet.
+- **Analytics**: Vercel Web Analytics (no cookies) is included; switch it on for the project in the Vercel dashboard.
+- **Empty details stay hidden**: email, phone, opening hours, Instagram, prices, session lengths and membership prices only appear once filled in.
 
 ## SEO already built in
 

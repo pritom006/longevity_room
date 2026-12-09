@@ -5,11 +5,28 @@
  * structured data, and the page shows the "to be added" wording from the
  * design until they are filled in.
  */
+/**
+ * The site's public address. NEXT_PUBLIC_SITE_URL is the final domain; without
+ * it, Vercel's production address is used (available at build time on Vercel).
+ */
+function siteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
+/**
+ * Search engines may index the site only once the final domain is set, so the
+ * temporary Vercel address never competes with it in Google.
+ */
+export const indexable = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
+
 export const site = {
   name: "The Longevity Room",
   shortName: "Longevity Room",
-  // TODO: replace with the live domain (also set NEXT_PUBLIC_SITE_URL in hosting).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thelongevityroom.com",
+  // Set NEXT_PUBLIC_SITE_URL in hosting to the final domain. Until then the
+  // site uses its Vercel address and asks search engines not to index it.
+  url: siteUrl(),
   tagline: "For the life ahead.",
   belief: "Recover well. Perform better. Live well.",
   description:
@@ -47,6 +64,10 @@ export const site = {
 
 export const hasAddress = Boolean(site.address.street && site.address.locality);
 
+/** Directions link: the confirmed Google Maps link, or a search for the venue until then. */
+export const directionsUrl =
+  site.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.locationLabel)}`;
+
 export const nav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
@@ -54,7 +75,18 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const memberships = [
+/**
+ * Membership levels. Fill in `price` (e.g. "£95 a month") and `includes` once
+ * the client confirms them; both stay hidden while empty.
+ */
+export const memberships: {
+  id: string;
+  name: string;
+  text: string;
+  dark: boolean;
+  price?: string;
+  includes?: string[];
+}[] = [
   { id: "restore", name: "Restore", text: "Recover, recharge and restore balance.", dark: false },
   { id: "optimise", name: "Optimise", text: "Enhance your recovery routine and better understand your body.", dark: false },
   {
@@ -63,7 +95,7 @@ export const memberships = [
     text: "Our most comprehensive approach to wellness, performance and healthy ageing.",
     dark: true,
   },
-] as const;
+];
 
 /** Forthcoming pharmacist-led clinical services. */
 export const comingSoon = [

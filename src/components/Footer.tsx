@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, directionsUrl } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
 
@@ -45,33 +45,36 @@ export function Footer() {
           <div>
             <h2 className="t-label">Visit</h2>
             <ul className="mt-5 space-y-2">
-              <li>{site.locationLabel}</li>
               <li>
-                {site.email ? (
+                <a href={directionsUrl} className={link} rel="noopener">
+                  {site.locationLabel}
+                </a>
+              </li>
+              {site.email && (
+                <li>
                   <a href={`mailto:${site.email}`} className={link}>
                     {site.email}
                   </a>
-                ) : (
-                  "Email to be added"
-                )}
-              </li>
-              <li>
-                {site.phone ? (
+                </li>
+              )}
+              {site.phone && (
+                <li>
                   <a href={`tel:${site.phone}`} className={link}>
                     {site.phone}
                   </a>
-                ) : (
-                  "Phone to be added"
-                )}
-              </li>
-              <li>
-                {site.social.instagram ? (
+                </li>
+              )}
+              {site.social.instagram && (
+                <li>
                   <a href={site.social.instagram} className={link} rel="noopener">
                     Instagram
                   </a>
-                ) : (
-                  "Instagram"
-                )}
+                </li>
+              )}
+              <li>
+                <Link href="/contact" className={link}>
+                  Send an enquiry
+                </Link>
               </li>
             </ul>
           </div>

@@ -1,7 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
-import { Photo } from "@/components/Photo";
-import { site, hasAddress } from "@/lib/site";
+import { site, hasAddress, directionsUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -45,16 +44,14 @@ export default function ContactPage() {
                 site.locationLabel
               )}
             </address>
-            {site.googleMapsUrl && (
-              <a href={site.googleMapsUrl} className="t-link mt-3" rel="noopener">
-                Get directions
-              </a>
-            )}
+            <a href={directionsUrl} className="t-link mt-4" rel="noopener">
+              Get directions
+            </a>
           </div>
 
-          <div className={info}>
-            <h2 className="t-label">Opening hours</h2>
-            {site.openingHours.length ? (
+          {site.openingHours.length > 0 && (
+            <div className={info}>
+              <h2 className="t-label">Opening hours</h2>
               <dl className="mt-2 space-y-1 text-cream/85">
                 {site.openingHours.map((h) => (
                   <div key={h.days.join()} className="flex justify-between gap-6">
@@ -65,14 +62,12 @@ export default function ContactPage() {
                   </div>
                 ))}
               </dl>
-            ) : (
-              <p className={value}>To be confirmed</p>
-            )}
-          </div>
+            </div>
+          )}
 
-          <div className={info}>
-            <h2 className="t-label">Call or email</h2>
-            {site.phone || site.email ? (
+          {(site.phone || site.email) && (
+            <div className={info}>
+              <h2 className="t-label">Call or email</h2>
               <p className={value}>
                 {site.phone && (
                   <a href={`tel:${site.phone}`} className="block transition-colors duration-150 hover:text-cream">
@@ -85,12 +80,8 @@ export default function ContactPage() {
                   </a>
                 )}
               </p>
-            ) : (
-              <p className={value}>Phone and email to be added</p>
-            )}
-          </div>
-
-          <Photo caption="map of Rossington Hall" prefix="" tone="cool" className="card h-[200px]" />
+            </div>
+          )}
         </div>
       </section>
     </>

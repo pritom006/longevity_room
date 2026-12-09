@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { site, indexable } from "@/lib/site";
 import { businessSchema, websiteSchema } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -53,12 +54,15 @@ export const metadata: Metadata = {
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  },
-  // TODO: paste the Google Search Console verification code here after creating the property.
+  // Indexing switches on only when NEXT_PUBLIC_SITE_URL (the final domain) is set.
+  robots: indexable
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      }
+    : { index: false, follow: false },
+  // Set NEXT_PUBLIC_GOOGLE_VERIFICATION in hosting after creating the Search Console property.
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined },
   formatDetection: { telephone: false },
 };
@@ -77,6 +81,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        {/* Cookie-free visitor counts. Switch on Web Analytics for the project in Vercel to start collecting. */}
+        <Analytics />
       </body>
     </html>
   );

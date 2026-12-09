@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 type Props = {
-  /** What the picture should show. Displayed in the slot until a photo is supplied. */
+  /** What the picture should show. Displayed in the slot (in development only) until a photo is supplied. */
   caption: string;
   tone?: "warm" | "cool";
   className?: string;
@@ -34,7 +34,8 @@ export function Photo({
           <div className={`photo-glow glow-${tone}`} aria-hidden="true" />
         )}
       </div>
-      {!src && (
+      {/* The caption is a note for whoever supplies photos, so it shows in development only. */}
+      {!src && process.env.NODE_ENV !== "production" && (
         <p className="photo-caption">
           {prefix}
           {caption}
