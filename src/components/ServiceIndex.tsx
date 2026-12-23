@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { grade } from "@/lib/photos";
 import type { Group, Service } from "@/lib/services";
 
 const groups: { id: Group; name: string }[] = [
@@ -36,7 +37,9 @@ export function ServiceIndex({ services }: { services: Service[] }) {
                       onMouseEnter={() => setActive(s.slug)}
                       onFocus={() => setActive(s.slug)}
                     >
-                      <span className="graded relative size-14 shrink-0 overflow-hidden rounded-brand lg:hidden">
+                      <span
+                        className={`${grade(`/photos/${s.slug}.jpg`)} relative size-14 shrink-0 overflow-hidden rounded-brand lg:hidden`}
+                      >
                         <Image src={`/photos/${s.slug}.jpg`} alt="" fill sizes="56px" className="object-cover" />
                       </span>
                       <span className="font-display text-[26px] leading-8 text-cream lg:text-[40px] lg:leading-[46px]">
@@ -63,17 +66,16 @@ export function ServiceIndex({ services }: { services: Service[] }) {
 
       <div className="hidden lg:block" aria-hidden="true">
         <div className="sticky top-[calc(var(--header-h)+32px)]">
-          <div className="graded relative aspect-[4/5] overflow-hidden rounded-[6px] bg-pitch">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-pitch">
+            {/* Each photo carries its own grade, so stand-ins and the client's photos can sit side by side. */}
             {services.map((s) => (
-              <Image
+              <div
                 key={s.slug}
-                src={`/photos/${s.slug}.jpg`}
-                alt=""
-                fill
-                sizes="440px"
                 data-on={s.slug === active}
-                className="svc-img object-cover"
-              />
+                className={`svc-img absolute inset-0 ${grade(`/photos/${s.slug}.jpg`)}`}
+              >
+                <Image src={`/photos/${s.slug}.jpg`} alt="" fill sizes="440px" className="object-cover" />
+              </div>
             ))}
           </div>
           <p className="t-small mt-6 min-h-[78px] max-w-[400px]">{current.summary}</p>

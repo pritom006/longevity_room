@@ -39,18 +39,18 @@ export const site = {
   email: "",
   phone: "",
   address: {
-    street: "",
-    locality: "", // city / suburb
+    street: "Rossington Hall, Great North Road",
+    locality: "Rossington", // city / suburb
     region: "",
-    postalCode: "",
-    country: "", // ISO code, e.g. "GB"
+    postalCode: "DN11 0HR",
+    country: "GB", // ISO code, e.g. "GB"
   },
   geo: { latitude: "", longitude: "" },
   googleMapsUrl: "",
   /** e.g. [{ days: ["Monday","Tuesday"], opens: "07:00", closes: "20:00" }] */
   openingHours: [] as { days: string[]; opens: string; closes: string }[],
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/thelongevityroom/",
     facebook: "",
     tiktok: "",
   },
@@ -66,7 +66,10 @@ export const hasAddress = Boolean(site.address.street && site.address.locality);
 
 /** Directions link: the confirmed Google Maps link, or a search for the venue until then. */
 export const directionsUrl =
-  site.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.locationLabel)}`;
+  site.googleMapsUrl ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    hasAddress ? `${site.address.street}, ${site.address.locality} ${site.address.postalCode}` : site.locationLabel,
+  )}`;
 
 export const nav = [
   { href: "/about", label: "About" },

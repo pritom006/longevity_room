@@ -338,7 +338,8 @@
     color: rgb(138 154 134 / 0.9);
   }
 
-  /* Photographs take one green grade, so stand-ins and real photos sit in the brand palette. */
+  /* Stock stand-in photographs take one green grade so they read as a set (see src/lib/photos.ts).
+     The client's own photographs keep their true colours. */
   .graded img {
     filter: grayscale(0.8) contrast(1.06);
   }

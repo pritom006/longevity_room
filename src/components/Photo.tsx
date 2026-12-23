@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { grade } from "@/lib/photos";
 
 type Props = {
   /** What the picture should show. Displayed in the slot (in development only) until a photo is supplied. */
@@ -14,7 +15,7 @@ type Props = {
   prefix?: string;
 };
 
-/** Photo slot. Every photograph takes the same green grade so the set reads as one. */
+/** Photo slot. Stock stand-ins take the green grade; the client's own photos keep their colours. */
 export function Photo({
   caption,
   tone = "warm",
@@ -27,7 +28,7 @@ export function Photo({
 }: Props) {
   return (
     <div className={`photo ${className}`}>
-      <div className={`photo-zoom ${src ? "graded" : ""}`}>
+      <div className={`photo-zoom ${src ? grade(src) : ""}`}>
         {src ? (
           <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
         ) : (

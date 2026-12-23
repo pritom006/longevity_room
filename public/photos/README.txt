@@ -1,15 +1,24 @@
-Stand-in photographs from Unsplash (free licence), used until the client's own photography is ready.
-Replace each file with a real photo of the same name and the site picks it up.
-None of these show Rossington Hall or the real treatment rooms.
+Photographs used on the site. Replace a file with a new photo of the same name and the site picks it up.
 
-hero.jpg  <-  unsplash.com photo-1502252430442-aac78f397426
+Client's own photographs of the venue (from the client's iPhone HEIC originals, converted to sRGB JPEG,
+resized and stripped of camera/location metadata; Next.js then serves AVIF/WebP at each screen size):
+
+hero.jpg                   (2048 wide)  infrared sauna cabins in the main room
+infrared-sauna.jpg         (1600 wide)  inside an infrared sauna, door open
+contrast-therapy.jpg       (1600 wide)  inside an infrared sauna, front view
+cold-plunge.jpg            (1600 wide)  cold plunge tubs under the lit logo
+lymphatic-body-roller.jpg  (1600 wide)  body roller machines
+reception.jpg              (1600 wide)  reception wall with the logo (memberships page)
+
+These show in their true colours. Stand-ins get a green tint; when you replace one with a real photo,
+add its name to src/lib/photos.ts so the tint comes off.
+
+To add more: keep photos around 1600px wide (2048px for full-screen ones) and under ~400 KB.
+
+Stand-in photographs from Unsplash (free licence), still waiting for real photos:
+
 valley.jpg  <-  unsplash.com photo-1542273917363-3b1817f69a2d
 ridge.jpg  <-  unsplash.com photo-1476362555312-ab9e108a0b7e
-water.jpg  <-  unsplash.com photo-1537198000630-8420420cd522
-infrared-sauna.jpg  <-  unsplash.com photo-1757940807466-df4b14d795a8
-cold-plunge.jpg  <-  unsplash.com photo-1550631392-7ecd12343eba
-contrast-therapy.jpg  <-  unsplash.com photo-1712161321522-c24f686e4ace
-lymphatic-body-roller.jpg  <-  unsplash.com photo-1745327883508-b6cd32e5dde5
 hydrogen-inhalation.jpg  <-  unsplash.com photo-1643684460412-76908d8e5a25
 body-composition-scan.jpg  <-  unsplash.com photo-1624908450761-e31221439393
 vo2-max.jpg  <-  unsplash.com photo-1637578600529-6fc14e74b96d

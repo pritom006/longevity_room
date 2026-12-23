@@ -34,8 +34,8 @@ export default function HomePage() {
       <section className="bg-night p-2 md:p-3">
         <div className="frame flex min-h-[calc(100svh-16px)] flex-col justify-end md:min-h-[calc(100svh-24px)]">
           <div className="hero-photo absolute inset-0" aria-hidden="true">
-            <div className="hero-drift graded absolute inset-0">
-              <Image src="/photos/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
+            <div className="hero-drift absolute inset-0">
+              <Image src="/photos/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_65%]" />
             </div>
           </div>
           <div className="frame-shade" aria-hidden="true" />
