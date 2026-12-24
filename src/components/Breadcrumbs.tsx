@@ -7,19 +7,21 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
   return (
     <>
       <JsonLd data={breadcrumbSchema(all)} />
-      <nav aria-label="Breadcrumb" className="text-[13px] leading-5 tracking-[0.04em] text-sage">
-        <ol className="flex flex-wrap gap-x-1.5">
+      <nav aria-label="Breadcrumb" className="meta">
+        <ol className="flex flex-wrap items-center gap-x-2">
           {all.map((item, i) => (
-            <li key={item.path} className="flex gap-x-1.5">
+            <li key={item.path} className="flex items-center gap-x-2">
               {i < all.length - 1 ? (
                 <>
-                  <Link href={item.path} className="transition-colors duration-150 hover:text-cream">
+                  <Link href={item.path} className="transition-colors duration-150 hover:text-forest">
                     {item.name}
                   </Link>
-                  <span aria-hidden="true">/</span>
+                  <span aria-hidden="true" className="text-forest/35">
+                    /
+                  </span>
                 </>
               ) : (
-                <span aria-current="page" className="font-normal text-cream">
+                <span aria-current="page" className="text-forest">
                   {item.name}
                 </span>
               )}

@@ -9,19 +9,22 @@ import { useEffect, useRef } from "react";
  *
  * delay: milliseconds, used to stagger a row (100 between cards, 120 between numbered cards).
  * duration: 600 for cards (default), 500 for numbered cards.
+ * as: "li" when it is an item of a list.
  */
 export function Reveal({
   children,
   className,
   delay = 0,
   duration,
+  as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   duration?: number;
+  as?: "div" | "li";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -47,8 +50,8 @@ export function Reveal({
   if (duration) style["--t"] = `${duration}ms`;
 
   return (
-    <div ref={ref} className={className} style={style}>
+    <Tag ref={ref as React.RefObject<HTMLDivElement & HTMLLIElement>} className={className} style={style}>
       {children}
-    </div>
+    </Tag>
   );
 }

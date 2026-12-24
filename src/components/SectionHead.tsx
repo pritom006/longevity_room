@@ -1,23 +1,23 @@
-/** Small capital label with a second-level heading under it. */
+/** A section heading with an optional line under it. No small label above: the heading does the work. */
 export function SectionHead({
-  label,
   title,
+  intro,
   id,
-  onCream = false,
+  center = false,
   className = "",
 }: {
-  label: string;
   title: React.ReactNode;
+  intro?: string;
   id?: string;
-  onCream?: boolean;
+  center?: boolean;
   className?: string;
 }) {
   return (
-    <div className={className}>
-      <p className={`t-label ${onCream ? "!text-forest/75" : ""}`}>{label}</p>
-      <h2 id={id} className={`t-h2 mt-4 ${onCream ? "!text-forest" : ""}`}>
+    <div className={`${center ? "mx-auto text-center" : ""} ${className}`}>
+      <h2 id={id} className={`h-section max-w-[13em] ${center ? "mx-auto" : ""}`}>
         {title}
       </h2>
+      {intro && <p className={`lead mt-5 max-w-[560px] ${center ? "mx-auto" : ""}`}>{intro}</p>}
     </div>
   );
 }

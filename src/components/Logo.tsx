@@ -10,11 +10,18 @@ export function Mark({ className = "" }: { className?: string }) {
   );
 }
 
-export function Logo() {
+/** tone: cream on dark (footer), forest on light (the header pill). */
+export function Logo({ tone = "cream", compact = false }: { tone?: "cream" | "forest"; compact?: boolean }) {
   return (
-    <Link href="/" className="inline-flex items-center gap-3.5 text-cream" aria-label="The Longevity Room, home">
-      <Mark className="h-[26px] w-auto md:h-[30px]" />
-      <span className="whitespace-nowrap font-display text-[14px] uppercase leading-none tracking-[0.14em] md:text-[17px]">
+    <Link
+      href="/"
+      className={`inline-flex items-center gap-3 ${tone === "forest" ? "text-forest" : "text-cream"}`}
+      aria-label="The Longevity Room, home"
+    >
+      <Mark className={compact ? "h-[24px] w-auto" : "h-[26px] w-auto md:h-[30px]"} />
+      <span
+        className={`whitespace-nowrap font-display uppercase leading-none tracking-[0.14em] ${compact ? "text-[13px] md:text-[14px]" : "text-[14px] md:text-[17px]"}`}
+      >
         The Longevity Room
       </span>
     </Link>

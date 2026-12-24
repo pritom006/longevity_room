@@ -1,50 +1,64 @@
+import Image from "next/image";
+import { grade, photo as file } from "@/lib/photos";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { Photo } from "./Photo";
 
-/** Top of every inner page: breadcrumbs, label, page heading, intro, and optionally a button and a photo. */
+/**
+ * Top of every inner page: breadcrumbs, the page heading and intro, actions,
+ * and optionally a photograph in the arched "doorway" frame (DESIGN.md).
+ */
 export function PageHero({
   crumbs,
-  label,
   title,
   intro,
   photo,
   children,
 }: {
   crumbs: { name: string; path: string }[];
-  label: string;
   title: string;
   intro: string;
-  photo?: { caption: string; tone?: "warm" | "cool"; src?: string };
+  photo?: { src: string; alt: string; position?: string };
   children?: React.ReactNode;
 }) {
-  return (
-    <header className={`wrap pt-[calc(var(--header-h)+16px)] ${photo ? "pb-16 lg:pb-28" : "pb-12 lg:pb-16"}`}>
-      <Breadcrumbs items={crumbs} />
-      <div
-        className={
-          photo ? "mt-10 grid items-center gap-12 lg:mt-12 lg:grid-cols-[1fr_minmax(0,480px)] lg:gap-20" : "mt-10 lg:mt-14"
-        }
-      >
-        <div>
-          <p className="enter t-label">{label}</p>
-          <h1 className="enter t-page mt-5 max-w-[14em]" style={{ ["--d" as string]: "100ms" }}>
-            {title}
-          </h1>
-          <p className="enter t-lead mt-6 max-w-[600px]" style={{ ["--d" as string]: "200ms" }}>
-            {intro}
-          </p>
-          {children && (
-            <div className="enter mt-8" style={{ ["--d" as string]: "300ms" }}>
-              {children}
-            </div>
-          )}
+  const text = (
+    <div>
+      <h1 className="enter h-display max-w-[11em]" style={{ ["--d" as string]: "80ms" }}>
+        {title}
+      </h1>
+      <p className="enter lead mt-6 max-w-[560px]" style={{ ["--d" as string]: "180ms" }}>
+        {intro}
+      </p>
+      {children && (
+        <div className="enter mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "280ms" }}>
+          {children}
         </div>
-        {photo && (
+      )}
+    </div>
+  );
+
+  return (
+    <header className="wrap pt-[calc(var(--header-h)+32px)] lg:pt-[calc(var(--header-h)+48px)]">
+      <Breadcrumbs items={crumbs} />
+      {photo ? (
+        <div className="mt-10 grid items-center gap-12 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-20">
+          {text}
           <div className="hero-photo">
-            <Photo caption={photo.caption} tone={photo.tone} src={photo.src} priority className="card h-[320px] lg:h-[520px]" />
+            <div className="door aspect-[5/4] sm:aspect-[4/3] lg:aspect-[4/5]">
+              <div className={`absolute inset-0 ${grade(photo.src)}`}>
+                <Image
+                  src={file(photo.src)}
+                  alt={photo.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 460px, 100vw"
+                  className={`object-cover ${photo.position ?? ""}`}
+                />
+              </div>
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="mt-10 lg:mt-14">{text}</div>
+      )}
     </header>
   );
 }

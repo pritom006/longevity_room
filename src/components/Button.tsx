@@ -3,15 +3,23 @@ import Link from "next/link";
 type Props = {
   href: string;
   children: React.ReactNode;
-  /** primary: cream. secondary: outline. dark: forest, for cream sections. */
-  variant?: "primary" | "secondary" | "dark";
+  /**
+   * Light world (pills): accent (infrared), glass (on a photograph), ink (forest), line (outline on light).
+   * Previous dark world: primary (cream), secondary (outline), dark (forest, for cream sections).
+   */
+  variant?: "accent" | "glass" | "ink" | "line" | "primary" | "secondary" | "dark";
   small?: boolean;
   className?: string;
 };
 
+const pills = new Set(["accent", "glass", "ink", "line"]);
+
 export function Button({ href, children, variant = "primary", small = false, className = "" }: Props) {
+  const cls = pills.has(variant)
+    ? `pill pill-${variant} ${small ? "pill-sm" : ""}`
+    : `btn btn-${variant} ${small ? "btn-sm" : ""}`;
   return (
-    <Link href={href} className={`btn btn-${variant} ${small ? "btn-sm" : ""} ${className}`}>
+    <Link href={href} className={`${cls} ${className}`}>
       {children}
     </Link>
   );

@@ -70,19 +70,19 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
-      <label className="t-label">
+      <label className="label">
         Full name
         <input name="name" required maxLength={120} autoComplete="name" placeholder="Your name" className="field" />
       </label>
-      <label className="t-label">
+      <label className="label">
         Email
         <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="you@example.com" className="field" />
       </label>
-      <label className="t-label">
+      <label className="label">
         Phone (optional)
         <input name="phone" type="tel" maxLength={40} autoComplete="tel" className="field" />
       </label>
-      <label className="t-label">
+      <label className="label">
         What is it about?
         <select name="topic" className="field" value={topic} onChange={(e) => setTopic(e.target.value)}>
           {topics.map((t) => (
@@ -90,7 +90,7 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="t-label sm:col-span-2">
+      <label className="label sm:col-span-2">
         Message
         <textarea
           name="message"
@@ -105,14 +105,14 @@ export function ContactForm() {
       </label>
       {/* Spam trap: hidden from people and screen readers, filled in only by bots. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <p className="text-[14px] leading-[22px] text-sage sm:col-span-2">
+      <p className="meta sm:col-span-2">
         Please don’t include medical details here. Share those during your appointment.
       </p>
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
+        <button type="submit" className="pill pill-accent w-full sm:w-auto" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-        <p role="status" className="mt-5 text-[15px] leading-6 empty:hidden">
+        <p role="status" className="mt-5 text-[15px] leading-6 text-forest empty:hidden">
           {status !== "idle" && status !== "sending" ? notes[status] : ""}
         </p>
       </div>

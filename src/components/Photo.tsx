@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { grade } from "@/lib/photos";
+import { grade, photo } from "@/lib/photos";
 
 type Props = {
   /** What the picture should show. Displayed in the slot (in development only) until a photo is supplied. */
@@ -30,7 +30,7 @@ export function Photo({
     <div className={`photo ${className}`}>
       <div className={`photo-zoom ${src ? grade(src) : ""}`}>
         {src ? (
-          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+          <Image src={photo(src)} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
         ) : (
           <div className={`photo-glow glow-${tone}`} aria-hidden="true" />
         )}

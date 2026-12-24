@@ -14,9 +14,9 @@ export function LegalPage({
 }) {
   return (
     <>
-      <PageHero crumbs={[{ name: title, path }]} label="Legal" title={title} intro={intro} />
-      <section className="wrap pb-20 lg:pb-32">
-        <div className="max-w-[680px] space-y-5 border-t border-[var(--line)] pt-10">{children}</div>
+      <PageHero crumbs={[{ name: title, path }]} title={title} intro={intro} />
+      <section className="wrap pt-14 pb-24 lg:pt-20 lg:pb-36">
+        <div className="max-w-[680px] space-y-5 border-t border-forest/12 pt-10 text-forest/76">{children}</div>
       </section>
     </>
   );

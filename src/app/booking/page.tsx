@@ -19,11 +19,10 @@ export default function BookingPage() {
     <>
       <PageHero
         crumbs={[{ name: "Book an experience", path: "/booking" }]}
-        label="Booking"
         title="Book an experience"
         intro="Choose a treatment or assessment, pick a time and answer a few health questions."
       />
-      <section aria-label="Booking steps" className="wrap pb-20 lg:pb-32">
+      <section aria-label="Booking steps" className="wrap pt-12 pb-24 lg:pt-16 lg:pb-36">
         <div className="enter" style={{ ["--d" as string]: "300ms" }}>
           <BookingPanel
             options={services.map((s) => ({ slug: s.slug, name: s.name, topic: topics[s.group], clinikoUrl: s.clinikoUrl }))}

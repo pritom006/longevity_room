@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { grade, photo } from "@/lib/photos";
 
 type Option = { slug: string; name: string; topic: string; clinikoUrl?: string };
 
@@ -31,11 +33,10 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
   const request = `/contact?${new URLSearchParams({ topic: current.topic, service: current.name })}`;
 
   return (
-    <div className="card grid bg-forest lg:grid-cols-[440px_1fr]">
-      <div className="border-b border-[var(--line)] p-6 md:p-10 lg:border-r lg:border-b-0">
-        <p className="t-label">Step 01</p>
-        <h2 className="t-h3 mt-2">Choose a service</h2>
-        <ul className="mt-6 grid gap-2.5" role="radiogroup" aria-label="Service">
+    <div className="sheet grid overflow-hidden rounded-[28px] lg:grid-cols-[420px_1fr]">
+      <div className="border-b border-forest/10 p-6 md:p-10 lg:border-r lg:border-b-0">
+        <Step n={1} title="Choose a service" />
+        <ul className="mt-6 grid gap-2" role="radiogroup" aria-label="Service">
           {options.map((o) => {
             const on = o.slug === selected;
             return (
@@ -45,13 +46,17 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
                   role="radio"
                   aria-checked={on}
                   onClick={() => setSelected(o.slug)}
-                  className={`flex min-h-[56px] w-full items-center rounded-brand border px-[18px] text-left text-[15px] leading-6 transition-colors duration-150 ${
+                  className={`flex min-h-[52px] w-full items-center justify-between gap-4 rounded-[14px] border px-5 text-left text-[15px] leading-6 transition-colors duration-150 ${
                     on
-                      ? "border-cream bg-cream font-normal text-night"
-                      : "border-[var(--line)] text-cream/75 hover:border-cream hover:text-cream"
+                      ? "border-forest bg-forest text-cream"
+                      : "border-forest/12 text-forest/80 hover:border-forest/35 hover:text-forest"
                   }`}
                 >
                   {o.name}
+                  <span
+                    className={`size-2 shrink-0 rounded-full transition-colors duration-150 ${on ? "bg-infrared-glow" : "bg-transparent"}`}
+                    aria-hidden="true"
+                  />
                 </button>
               </li>
             );
@@ -61,41 +66,55 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
 
       {calendar ? (
         <div className="p-6 md:p-10">
-          <p className="t-label">Step 02</p>
-          <h2 className="t-h3 mt-2">Pick a time</h2>
+          <Step n={2} title="Pick a time" />
           <iframe
             key={calendar}
             src={calendar}
             title={`Book ${current.name} at The Longevity Room`}
-            className="mt-6 h-[720px] w-full rounded-brand border border-[var(--line)] bg-cream md:h-[820px]"
+            className="mt-6 h-[720px] w-full rounded-[16px] border border-forest/10 bg-white md:h-[820px]"
             loading="lazy"
           />
-
-          <p className="t-label mt-10">Step 03</p>
-          <h2 className="t-h3 mt-2">Answer a few health questions</h2>
-          <p className="mt-2">
+          <div className="mt-10">
+            <Step n={3} title="Answer a few health questions" />
+          </div>
+          <p className="mt-3 text-forest/70">
             After you pick a time, the booking asks a few health questions. Your answers go straight into the clinic’s
             secure records.
           </p>
         </div>
       ) : (
-        <div className="p-6 md:p-10">
-          <p className="t-label">Step 02</p>
-          <h2 className="t-h3 mt-2">Request a time</h2>
-          <div className="mt-6 rounded-brand border border-[var(--line)] bg-night px-6 py-10 md:px-10 md:py-12">
-            <p className="t-h3 font-display text-cream" aria-live="polite">
-              {current.name}
-            </p>
-            <p className="mt-3 max-w-[460px]">
-              Online booking opens soon. Until then, send us a booking request with the days and times that suit you,
-              and we will reply to confirm your session.
-            </p>
-            <Link href={request} className="btn btn-primary mt-8 w-full sm:w-auto">
-              Request a booking
-            </Link>
+        <div className="flex flex-col p-6 md:p-10">
+          <Step n={2} title="Request a time" />
+          <div className="panel mt-6 flex min-h-[440px] flex-1 flex-col justify-end p-6 md:p-10">
+            {/* The chosen treatment's own photograph. */}
+            <div key={current.slug} className={`hero-photo absolute inset-0 ${grade(current.slug)}`} aria-hidden="true">
+              <Image src={photo(current.slug)} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-pitch/90 via-pitch/50 to-pitch/10" aria-hidden="true" />
+            <div className="relative">
+              <p className="font-display text-[clamp(32px,3.4vw,48px)] leading-[1.05] text-white" aria-live="polite">
+                {current.name}
+              </p>
+              <p className="mt-4 max-w-[460px] text-white/75">
+                Online booking opens soon. Until then, send us a booking request with the days and times that suit you,
+                and we will reply to confirm your session.
+              </p>
+              <Link href={request} className="pill pill-accent mt-8 w-full sm:w-auto">
+                Request a booking
+              </Link>
+            </div>
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function Step({ n, title }: { n: number; title: string }) {
+  return (
+    <div className="flex items-baseline gap-4">
+      <span className="step-num text-[18px]">0{n}</span>
+      <h2 className="h-card">{title}</h2>
     </div>
   );
 }
