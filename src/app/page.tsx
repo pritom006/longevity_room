@@ -12,7 +12,7 @@ import { photo } from "@/lib/photos";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
-/* Light world (DESIGN.md): stone ground, the client's dark venue photos in rounded panels, infrared for action. */
+/* Light world (DESIGN.md): stone ground, the client's dark venue photos in rounded panels, forest and cream for action (brand pack). */
 
 const pillars = [
   { name: "Wellness", text: "Restorative therapies for a calmer, healthier routine.", href: "/services#therapies", icon: "leaf" },
@@ -34,9 +34,9 @@ const expertise = [
 
 const count = (g: string) => services.filter((s) => s.group === g).length;
 const legend = [
-  { label: `${count("therapy")} therapies`, colour: "bg-infrared-glow" },
-  { label: `${count("assessment")} assessments`, colour: "bg-cream" },
-  { label: `${count("aesthetics")} aesthetics`, colour: "bg-sage" },
+  { label: `${count("therapy")} therapies`, colour: "bg-cream" },
+  { label: `${count("assessment")} assessments`, colour: "bg-sage" },
+  { label: `${count("aesthetics")} aesthetics`, colour: "bg-amber" },
 ];
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
@@ -80,7 +80,7 @@ export default function HomePage() {
                   expertise at {site.venue}.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <Button href="/booking" variant="accent">
+                  <Button href="/booking" variant="cream">
                     Book an experience
                   </Button>
                   <Button href="/memberships" variant="glass">
@@ -260,7 +260,7 @@ function PillarIcon({ name }: { name: (typeof pillars)[number]["icon"] }) {
     spark: "M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z",
   };
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-infrared-glow">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-cream">
       <path d={paths[name]} />
     </svg>
   );

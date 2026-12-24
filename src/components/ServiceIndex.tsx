@@ -58,7 +58,7 @@ export function ServiceIndex({ services }: { services: Service[] }) {
                         <span className="mt-1 block text-[15px] leading-6 text-forest/65 lg:hidden">{s.pillar}</span>
                       </span>
                       <svg
-                        className="svc-arrow ml-auto hidden shrink-0 text-infrared lg:block"
+                        className="svc-arrow ml-auto hidden shrink-0 text-sage-deep lg:block"
                         width="34"
                         height="12"
                         viewBox="0 0 34 12"

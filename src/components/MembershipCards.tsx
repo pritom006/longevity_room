@@ -18,7 +18,7 @@ export function MembershipCards({ page = false }: { page?: boolean }) {
               m.dark ? "bg-forest text-cream" : "sheet text-forest"
             }`}
           >
-            <span className={`step-num text-[18px] ${m.dark ? "!text-infrared-glow" : ""}`}>0{i + 1}</span>
+            <span className={`step-num text-[18px] ${m.dark ? "!text-cream/70" : ""}`}>0{i + 1}</span>
             <h3 className={`mt-8 font-display text-[clamp(40px,3.6vw,52px)] leading-none ${m.dark ? "text-cream" : "text-forest"}`}>
               {m.name}
             </h3>
@@ -34,7 +34,7 @@ export function MembershipCards({ page = false }: { page?: boolean }) {
               {m.price && <span className="text-[17px] font-medium tabular-nums">{m.price}</span>}
               <Button
                 href={page ? `/contact?topic=Memberships` : `/memberships#${m.id}`}
-                variant={m.dark ? "accent" : "line"}
+                variant={m.dark ? "cream" : "line"}
                 small
               >
                 {page ? `Join ${m.name}` : `View ${m.name}`}

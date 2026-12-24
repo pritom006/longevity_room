@@ -11,7 +11,7 @@ export function ComingSoon() {
           <div>
             <h2 id="soon-heading" className="max-w-[12em] font-display text-[clamp(32px,3.6vw,52px)] leading-[1.08] text-forest">
               The next chapter in your health.{" "}
-              <span className="ml-1 inline-flex translate-y-[-0.35em] items-center rounded-full bg-infrared/10 px-3 py-1 align-middle font-sans text-[13px] font-medium leading-5 text-infrared">
+              <span className="ml-1 inline-flex translate-y-[-0.35em] items-center rounded-full bg-sage/20 px-3 py-1 align-middle font-sans text-[13px] font-medium leading-5 text-forest">
                 Coming soon
               </span>
             </h2>

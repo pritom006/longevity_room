@@ -33,7 +33,7 @@ export function Footer() {
         <div className="wrap-in pt-16 pb-8 lg:pt-24">
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
             <p className="max-w-[13em] font-display text-[clamp(36px,4.4vw,64px)] leading-[1.04] text-cream">{site.belief}</p>
-            <Link href="/booking" className="pill pill-accent self-start lg:self-auto">
+            <Link href="/booking" className="pill pill-cream self-start lg:self-auto">
               Book an experience
             </Link>
           </div>

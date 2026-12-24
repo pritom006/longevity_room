@@ -53,7 +53,7 @@ export default function MembershipsPage() {
           <ol className="mt-12 grid gap-x-10 md:grid-cols-3 lg:mt-16">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 120} className="border-t border-cream/15 pt-6 pb-8 md:pb-0">
-                <span className="font-display text-[18px] tabular-nums text-infrared-glow">0{i + 1}</span>
+                <span className="font-display text-[18px] tabular-nums text-cream">0{i + 1}</span>
                 <h3 className="mt-8 font-display text-[26px] leading-8 text-cream lg:mt-12">{s.title}</h3>
                 <p className="mt-2 text-[16px] leading-[25px] text-cream/70">{s.text}</p>
               </Reveal>

@@ -21,7 +21,7 @@ export function ServiceCard({ service: s, eager = false }: { service: Service; e
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-pitch/60 to-transparent" />
         <span className="chip absolute bottom-4 left-4">{s.pillar}</span>
       </div>
-      <h3 className="h-card mt-5 transition-colors duration-200 group-hover:text-infrared">{s.name}</h3>
+      <h3 className="h-card mt-5 transition-colors duration-200 group-hover:text-sage-deep">{s.name}</h3>
       <p className="mt-2 pr-4 text-[16px] leading-[25px] text-forest/70">{s.summary}</p>
     </Link>
   );

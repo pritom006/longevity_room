@@ -54,7 +54,7 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
                 >
                   {o.name}
                   <span
-                    className={`size-2 shrink-0 rounded-full transition-colors duration-150 ${on ? "bg-infrared-glow" : "bg-transparent"}`}
+                    className={`size-2 shrink-0 rounded-full transition-colors duration-150 ${on ? "bg-cream" : "bg-transparent"}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -99,7 +99,7 @@ export function BookingPanel({ options, clinikoUrl }: { options: Option[]; clini
                 Online booking opens soon. Until then, send us a booking request with the days and times that suit you,
                 and we will reply to confirm your session.
               </p>
-              <Link href={request} className="pill pill-accent mt-8 w-full sm:w-auto">
+              <Link href={request} className="pill pill-cream mt-8 w-full sm:w-auto">
                 Request a booking
               </Link>
             </div>

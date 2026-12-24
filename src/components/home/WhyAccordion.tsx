@@ -56,7 +56,7 @@ export function WhyAccordion() {
                     aria-expanded={on}
                     aria-controls={`why-panel-${i}`}
                     onClick={() => setOpen(i)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[24px] leading-8 text-forest transition-colors hover:text-infrared lg:py-6 lg:text-[28px]"
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[24px] leading-8 text-forest transition-colors hover:text-sage-deep lg:py-6 lg:text-[28px]"
                   >
                     {r.title}
                     <svg className="why-chev shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import type { Group } from "@/lib/services";
 
 const colour: Record<Group, string> = {
-  therapy: "var(--color-infrared-glow)",
-  assessment: "var(--color-cream)",
-  aesthetics: "var(--color-sage)",
+  therapy: "var(--color-cream)",
+  assessment: "var(--color-sage)",
+  aesthetics: "var(--color-amber)",
 };
 
 /**

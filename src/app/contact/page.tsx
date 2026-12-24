@@ -75,12 +75,12 @@ export default function ContactPage() {
               <h2 className="label">Call or email</h2>
               <p className={value}>
                 {site.phone && (
-                  <a href={`tel:${site.phone}`} className="block tabular-nums transition-colors duration-150 hover:text-infrared">
+                  <a href={`tel:${site.phone}`} className="block tabular-nums transition-colors duration-150 hover:text-sage-deep">
                     {site.phone}
                   </a>
                 )}
                 {site.email && (
-                  <a href={`mailto:${site.email}`} className="block transition-colors duration-150 hover:text-infrared">
+                  <a href={`mailto:${site.email}`} className="block transition-colors duration-150 hover:text-sage-deep">
                     {site.email}
                   </a>
                 )}
@@ -92,7 +92,7 @@ export default function ContactPage() {
             <a href={site.social.instagram} rel="noopener" className="sheet group flex items-center justify-between gap-4 p-7">
               <span>
                 <span className="label block">Instagram</span>
-                <span className="mt-1 block text-[18px] leading-7 text-forest transition-colors duration-150 group-hover:text-infrared">
+                <span className="mt-1 block text-[18px] leading-7 text-forest transition-colors duration-150 group-hover:text-sage-deep">
                   @thelongevityroom
                 </span>
               </span>

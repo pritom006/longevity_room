@@ -17,7 +17,7 @@ export function CtaBand() {
           </h2>
           <p className="lead mx-auto mt-5 max-w-[440px] !text-white/80">Make time for yourself today, for the life ahead.</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="/booking" variant="accent">
+            <Button href="/booking" variant="cream">
               Book an experience
             </Button>
             <Button href="/memberships" variant="glass">
