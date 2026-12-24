@@ -101,6 +101,21 @@
       padding-inline: clamp(40px, 8.33vw, 120px);
     }
   }
+  /*
+   * Content inside a full-bleed panel that is itself inset 8px (12px from 768) from the
+   * viewport: the same column as .wrap, so its text lines up with the rest of the page.
+   */
+  .wrap-in {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1416px;
+    padding-inline: 12px;
+  }
+  @media (min-width: 768px) {
+    .wrap-in {
+      padding-inline: calc(clamp(40px, 8.33vw, 120px) - 12px);
+    }
+  }
   /* 128 top and bottom (72 on mobile). */
   .section {
     padding-block: 72px;
@@ -844,6 +859,8 @@
 
   /* Treatment carousel: native scroll with snap, no scrollbar. */
   .rail {
+    /* Line the first card up with .wrap content at every width, including past 1440. */
+    --rail-pad: 20px;
     display: flex;
     gap: 16px;
     overflow-x: auto;
@@ -852,6 +869,11 @@
     padding-inline: var(--rail-pad);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
+  }
+  @media (min-width: 768px) {
+    .rail {
+      --rail-pad: max(clamp(40px, 8.33vw, 120px), calc((100% - 1440px) / 2 + clamp(40px, 8.33vw, 120px)));
+    }
   }
   .rail::-webkit-scrollbar {
     display: none;

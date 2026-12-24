@@ -30,8 +30,8 @@ export function Footer() {
   return (
     <footer className="px-2 pb-2 md:px-3 md:pb-3">
       <div className="rounded-[20px] bg-forest text-[15px] leading-6 text-cream/70 md:rounded-[28px]">
-        <div className="mx-auto max-w-[1440px] px-6 pt-16 pb-8 md:px-[clamp(40px,8.33vw,120px)] lg:pt-24">
-          <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="wrap-in pt-16 pb-8 lg:pt-24">
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
             <p className="max-w-[13em] font-display text-[clamp(36px,4.4vw,64px)] leading-[1.04] text-cream">{site.belief}</p>
             <Link href="/booking" className="pill pill-accent self-start lg:self-auto">
               Book an experience

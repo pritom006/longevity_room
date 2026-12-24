@@ -26,7 +26,7 @@ export function ServiceIndex({ services }: { services: Service[] }) {
   const current = services.find((s) => s.slug === active) ?? services[0];
 
   return (
-    <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-24">
+    <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-20">
       <div className="svc-list">
         {groups.map((g) => {
           const items = services.filter((s) => s.group === g.id);
@@ -84,7 +84,7 @@ export function ServiceIndex({ services }: { services: Service[] }) {
             {/* Each photo carries its own grade, so stand-ins and the client's photos can sit side by side. */}
             {services.map((s) => (
               <div key={s.slug} data-on={s.slug === active} className={`svc-img absolute inset-0 ${grade(s.slug)}`}>
-                <Image src={photo(s.slug)} alt="" fill sizes="420px" className="object-cover" />
+                <Image src={photo(s.slug)} alt="" fill sizes="460px" className="object-cover" />
               </div>
             ))}
             <span className="chip absolute bottom-5 left-5">{current.pillar}</span>

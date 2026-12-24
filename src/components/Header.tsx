@@ -36,14 +36,14 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="site-header light fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-6 md:pt-5" data-solid={scrolled || open}>
+    <header className="site-header light fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-[clamp(40px,8.33vw,120px)] md:pt-5" data-solid={scrolled || open}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-forest"
       >
         Skip to content
       </a>
-      <div className="head-pill relative z-10 mx-auto flex h-[60px] max-w-[1120px] items-center justify-between gap-6 pr-2 pl-5 md:pl-6">
+      <div className="head-pill relative z-10 mx-auto flex h-[60px] max-w-[1200px] items-center justify-between gap-6 pr-2 pl-5 md:pl-6">
         <Logo tone="forest" compact />
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8">

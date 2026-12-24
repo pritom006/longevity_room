@@ -86,10 +86,10 @@ export default async function TreatmentPage({ params }: Props) {
       )}
 
       <section aria-labelledby="expect-heading" className="wrap py-24 lg:py-36">
-        <div className="grid gap-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:gap-20">
+        <SectionHead id="expect-heading" title="What to expect" />
+        <div className="mt-10 grid gap-12 lg:mt-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:gap-20">
           <div>
-            <SectionHead id="expect-heading" title="What to expect" />
-            <ol className="mt-10 border-t border-forest/12 lg:mt-12">
+            <ol className="border-t border-forest/12">
               {s.steps.map((step, i) => (
                 <Reveal as="li" key={step} delay={i * 100} className="flex gap-6 border-b border-forest/12 py-6 lg:gap-10 lg:py-8">
                   <span className="step-num mt-1 w-8 shrink-0 text-[20px]">0{i + 1}</span>

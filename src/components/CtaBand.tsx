@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 /** The closing panel on every page: the plunge pools under the lit monogram, rounded at the foot. */
 export function CtaBand() {
   return (
-    <section aria-labelledby="cta-heading" className="mx-auto max-w-[1360px] px-2 pb-16 md:px-8 lg:pb-24">
+    <section aria-labelledby="cta-heading" className="wrap pb-16 lg:pb-24">
       <div className="panel bowl flex min-h-[780px] items-end justify-center md:min-h-[700px] lg:min-h-[760px]">
         <Image src={photo("cold-plunge")} alt="" fill sizes="(min-width: 1360px) 1300px, 100vw" className="object-cover object-[50%_48%]" />
         {/* Shade the foot for the type; leave the lit monogram above it bright. */}

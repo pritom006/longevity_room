@@ -95,7 +95,7 @@ export default function AboutPage() {
           <SectionHead id="setting-heading" title="An exceptional setting" />
           <p className="lead">A private wellness experience within the historic surroundings of Rossington Hall.</p>
         </div>
-        <div className="mx-auto mt-12 max-w-[1360px] px-2 md:px-8 lg:mt-16">
+        <div className="wrap mt-12 lg:mt-16">
           <div className="arch-open">
             <div className="panel arch aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/8]">
               <div className="arch-photo absolute inset-0">

@@ -58,7 +58,7 @@ export function TreatmentRail({ services }: { services: Service[] }) {
 
       <ul
         ref={rail}
-        className="rail mt-10 pb-2 lg:mt-14 [--rail-pad:20px] md:[--rail-pad:clamp(40px,8.33vw,120px)]"
+        className="rail mt-10 pb-2 lg:mt-14"
         aria-label="Treatments and assessments"
       >
         {services.map((s, i) => (

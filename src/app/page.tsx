@@ -66,7 +66,7 @@ export default function HomePage() {
             aria-hidden="true"
           />
 
-          <div className="relative px-5 pt-32 pb-6 md:px-[clamp(32px,6vw,96px)] md:pb-8">
+          <div className="wrap-in relative pt-32 pb-6 md:pb-8">
             <div className="grid gap-8 lg:grid-cols-[1fr_430px] lg:items-end lg:gap-16">
               <h1
                 className="enter font-display text-[clamp(52px,7.4vw,96px)] leading-[0.98] tracking-[-0.02em] text-white"
@@ -120,7 +120,7 @@ export default function HomePage() {
             more intentional approach to how you feel, perform and age.
           </p>
         </Reveal>
-        <div className="mx-auto mt-14 max-w-[1360px] px-2 md:px-8 lg:mt-20">
+        <div className="wrap mt-14 lg:mt-20">
           <div className="arch-open">
             <div className="panel arch aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/8]">
               <div className="arch-photo absolute inset-0">
@@ -209,7 +209,7 @@ export default function HomePage() {
             className="absolute inset-0 bg-[linear-gradient(100deg,rgb(12_15_12/0.82)_0%,rgb(12_15_12/0.45)_45%,rgb(12_15_12/0.2)_100%)]"
             aria-hidden="true"
           />
-          <div className="relative grid min-h-[inherit] gap-10 px-5 py-12 md:px-[clamp(32px,6vw,96px)] md:py-16 lg:grid-cols-[1fr_440px] lg:items-end">
+          <div className="wrap-in relative grid min-h-[inherit] gap-10 py-12 md:py-16 lg:grid-cols-[1fr_440px] lg:items-end">
             <Reveal className="self-start">
               <h2 id="expertise-heading" className="max-w-[9em] font-display text-[clamp(40px,5.2vw,76px)] leading-[1.02] text-white">
                 Science-led. Personally considered.
