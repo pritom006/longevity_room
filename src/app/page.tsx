@@ -10,7 +10,7 @@ import { TreatmentRing } from "@/components/home/TreatmentRing";
 import { WhyAccordion } from "@/components/home/WhyAccordion";
 import { photo } from "@/lib/photos";
 import { services } from "@/lib/services";
-import { site } from "@/lib/site";
+import { site, hasAddress, directionsUrl, mapEmbedUrl } from "@/lib/site";
 
 /* Light world (DESIGN.md): stone ground, the client's dark venue photos in rounded panels, forest and cream for action (brand pack). */
 
@@ -109,36 +109,71 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* What we believe, and where: the arch opens out as it arrives. */}
-      <section aria-labelledby="intro-heading" className="pt-24 lg:pt-40">
-        <Reveal className="wrap text-center">
-          <h2 id="intro-heading" className={`${display} mx-auto max-w-[13em] text-[clamp(38px,5vw,72px)] leading-[1.04]`}>
-            A more considered approach to health.
-          </h2>
-          <p className="lead mx-auto mt-6 max-w-[600px]">
-            Combining advanced wellness therapies, measurable health insights and clinical knowledge, we help you take a
-            more intentional approach to how you feel, perform and age.
-          </p>
-        </Reveal>
-        <div className="wrap mt-14 lg:mt-20">
-          <div className="arch-open">
-            <div className="panel arch aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/8]">
-              <div className="arch-photo absolute inset-0">
-                <Image
-                  src={photo("reception")}
-                  alt="The Longevity Room reception, with the LR monogram on a dark green wall between two palms"
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1360px) 1300px, 100vw"
-                  className="object-cover object-[50%_40%]"
-                />
+      {/* What we believe, and where: a forest panel like the brand's own graphics; the arch opens out as it arrives. */}
+      <section aria-labelledby="intro-heading" className="px-2 md:px-3">
+        <div className="forest-glow overflow-hidden rounded-[20px] pt-20 md:rounded-[28px] lg:pt-32">
+          <Reveal className="wrap-in text-center">
+            <span className="eyebrow eyebrow-light mb-6">Inside the room</span>
+            <h2 id="intro-heading" className="mx-auto max-w-[13em] font-display text-[clamp(38px,5vw,72px)] leading-[1.04] text-cream">
+              A more considered approach to health.
+            </h2>
+            <p className="lead mx-auto mt-6 max-w-[600px] !text-cream/75">
+              Combining advanced wellness therapies, measurable health insights and clinical knowledge, we help you take a
+              more intentional approach to how you feel, perform and age.
+            </p>
+          </Reveal>
+          <div className="wrap-in mt-14 pb-12 md:pb-16 lg:mt-20 lg:pb-24">
+            <div className="arch-open">
+              <div className="panel arch aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/8]">
+                <div className="arch-photo absolute inset-0">
+                  <Image
+                    src={photo("reception")}
+                    alt="The Longevity Room reception, with the LR monogram on a dark green wall between two palms"
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1360px) 1300px, 100vw"
+                    className="object-cover object-[50%_40%]"
+                  />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-pitch/70 to-transparent" aria-hidden="true" />
+                <div className="absolute inset-x-0 bottom-6 flex justify-center px-4 md:bottom-9">
+                  <a href="#find-us" className="chip text-center transition-colors duration-150 hover:bg-white/20">
+                    <PinIcon />
+                    Set within the historic surroundings of {site.venue}
+                  </a>
+                </div>
               </div>
-              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-pitch/70 to-transparent" aria-hidden="true" />
-              <div className="absolute inset-x-0 bottom-6 flex justify-center px-4 md:bottom-9">
-                <span className="chip text-center">
-                  <PinIcon />
-                  Set within the historic surroundings of {site.venue}
-                </span>
+            </div>
+
+            {/* Where: the address and a map, top and bottom edges on one line. */}
+            <div
+              id="find-us"
+              className="mt-12 grid scroll-mt-28 gap-8 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:items-stretch lg:gap-16"
+            >
+              <div className="flex flex-col items-start justify-between gap-8">
+                <div>
+                  <span className="eyebrow eyebrow-light mb-5">Find us</span>
+                  <h3 className="font-display text-[clamp(30px,3vw,42px)] leading-[1.12] text-cream">{site.locationLabel}</h3>
+                  {hasAddress && (
+                    <address className="mt-4 text-cream/75 not-italic">
+                      {site.address.street}
+                      <br />
+                      {site.address.locality} {site.address.postalCode}
+                    </address>
+                  )}
+                </div>
+                <a href={directionsUrl} className="pill pill-cream" target="_blank" rel="noopener">
+                  Get directions
+                </a>
+              </div>
+              <div className="map-frame relative aspect-[4/3] overflow-hidden rounded-[20px] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] lg:rounded-[24px]">
+                <iframe
+                  src={mapEmbedUrl}
+                  title={`Map showing The Longevity Room at ${site.locationLabel}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 size-full border-0"
+                />
               </div>
             </div>
           </div>
@@ -167,7 +202,7 @@ export default function HomePage() {
           </div>
         </Reveal>
 
-        <Reveal delay={120} className="flex min-h-[460px] flex-col items-center justify-center overflow-hidden rounded-[28px] bg-forest px-6 py-14 text-center lg:min-h-[560px]">
+        <Reveal delay={120} className="flex min-h-[460px] flex-col items-center justify-center overflow-hidden rounded-[28px] forest-glow px-6 py-14 text-center lg:min-h-[560px]">
           <h2 className="mx-auto max-w-[14em] font-display text-[clamp(30px,3vw,42px)] leading-[1.12] text-cream">
             Ten treatments and assessments. <span className="text-cream/55">One private setting.</span>
           </h2>
@@ -209,12 +244,17 @@ export default function HomePage() {
             className="absolute inset-0 bg-[linear-gradient(100deg,rgb(12_15_12/0.82)_0%,rgb(12_15_12/0.45)_45%,rgb(12_15_12/0.2)_100%)]"
             aria-hidden="true"
           />
-          <div className="wrap-in relative grid min-h-[inherit] gap-10 py-12 md:py-16 lg:grid-cols-[1fr_440px] lg:items-end">
-            <Reveal className="self-start">
-              <h2 id="expertise-heading" className="max-w-[9em] font-display text-[clamp(40px,5.2vw,76px)] leading-[1.02] text-white">
-                Science-led. Personally considered.
-              </h2>
-              <Button href="/about" variant="glass" className="mt-8">
+          <div className="wrap-in relative grid min-h-[inherit] gap-10 py-12 md:py-16 lg:grid-cols-[1fr_440px] lg:content-center lg:items-stretch">
+            {/* Heading top meets the first card's top; the button's foot meets the last card's foot. */}
+            <Reveal className="flex flex-col items-start justify-between gap-8">
+              {/* Pulled up 5px so the capitals, not their line box, meet the card's top edge. */}
+              <div className="lg:-mt-[5px]">
+                <span className="eyebrow eyebrow-light mb-6">Our expertise</span>
+                <h2 id="expertise-heading" className="max-w-[9em] font-display text-[clamp(40px,5.2vw,76px)] leading-[1.02] text-white">
+                  Science-led. Personally considered.
+                </h2>
+              </div>
+              <Button href="/about" variant="glass">
                 About The Longevity Room
               </Button>
             </Reveal>
@@ -233,6 +273,7 @@ export default function HomePage() {
       {/* Memberships. */}
       <section aria-labelledby="memberships-heading" className="wrap pb-24 lg:pb-36">
         <Reveal className="text-center">
+          <span className="eyebrow mb-5">Memberships</span>
           <h2 id="memberships-heading" className={`${display} mx-auto max-w-[12em] text-[clamp(38px,5vw,72px)] leading-[1.04]`}>
             Make wellness a way of life.
           </h2>

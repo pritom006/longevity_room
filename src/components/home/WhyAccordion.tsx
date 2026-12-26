@@ -39,10 +39,10 @@ export function WhyAccordion() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
       <div className="lg:pt-6">
+        <span className="eyebrow mb-5">Why The Longevity Room</span>
         <h2 id="why-heading" className="max-w-[10em] font-display text-[clamp(36px,4.4vw,64px)] leading-[1.05] text-forest">
           Beyond conventional wellness.
         </h2>
-        <p className="t-lead mt-5 max-w-[460px] text-forest/70">Why The Longevity Room.</p>
 
         <ul className="mt-10 border-t border-forest/12 lg:mt-14">
           {reasons.map((r, i) => {

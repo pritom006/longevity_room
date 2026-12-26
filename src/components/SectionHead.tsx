@@ -1,12 +1,14 @@
-/** A section heading with an optional line under it. No small label above: the heading does the work. */
+/** A section heading, with an optional spaced-capital label above it and a line under it. */
 export function SectionHead({
   title,
+  eyebrow,
   intro,
   id,
   center = false,
   className = "",
 }: {
   title: React.ReactNode;
+  eyebrow?: string;
   intro?: string;
   id?: string;
   center?: boolean;
@@ -14,6 +16,7 @@ export function SectionHead({
 }) {
   return (
     <div className={`${center ? "mx-auto text-center" : ""} ${className}`}>
+      {eyebrow && <span className="eyebrow mb-5">{eyebrow}</span>}
       <h2 id={id} className={`h-section max-w-[13em] ${center ? "mx-auto" : ""}`}>
         {title}
       </h2>

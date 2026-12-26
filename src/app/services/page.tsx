@@ -18,6 +18,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Services", path: "/services" }]}
+        eyebrow="Our services"
+        tone="forest"
         title="Therapies, assessments and aesthetics"
         intro="Heat, cold and body therapies, health and fitness assessments, and nurse-led aesthetics, all at Rossington Hall."
         photo={{
@@ -26,10 +28,10 @@ export default function ServicesPage() {
           position: "object-[60%_50%]",
         }}
       >
-        <Button href="/booking" variant="accent">
+        <Button href="/booking" variant="cream">
           Book an experience
         </Button>
-        <Button href="/memberships" variant="line">
+        <Button href="/memberships" variant="glass">
           Explore memberships
         </Button>
       </PageHero>

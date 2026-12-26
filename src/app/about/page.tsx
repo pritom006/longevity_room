@@ -36,6 +36,7 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ name: "About", path: "/about" }]}
+        eyebrow="About us"
         title="To help you feel better, for longer."
         intro="A private recovery and performance space at Rossington Hall, with infrared sauna, cold plunge and lymphatic therapy under one roof, so recovery becomes part of your week."
         photo={{
@@ -74,7 +75,7 @@ export default function AboutPage() {
             />
           </div>
           <div className="flex flex-col gap-3 md:gap-4 lg:gap-5">
-            <div className="flex flex-1 flex-col justify-center rounded-[28px] bg-forest p-8 lg:p-12">
+            <div className="flex flex-1 flex-col justify-center rounded-[28px] forest-glow p-8 lg:p-12">
               <h2 id="expertise-heading" className="max-w-[9em] font-display text-[clamp(34px,3.8vw,56px)] leading-[1.04] text-cream">
                 Science-led. Personally considered.
               </h2>

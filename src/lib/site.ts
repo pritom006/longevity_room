@@ -50,7 +50,7 @@ export const site = {
   /** e.g. [{ days: ["Monday","Tuesday"], opens: "07:00", closes: "20:00" }] */
   openingHours: [] as { days: string[]; opens: string; closes: string }[],
   social: {
-    instagram: "https://www.instagram.com/thelongevityroom/",
+    instagram: "https://www.instagram.com/thelongevityroom_/",
     facebook: "",
     tiktok: "",
   },
@@ -64,12 +64,15 @@ export const site = {
 
 export const hasAddress = Boolean(site.address.street && site.address.locality);
 
+const mapQuery = encodeURIComponent(
+  hasAddress ? `${site.address.street}, ${site.address.locality} ${site.address.postalCode}` : site.locationLabel,
+);
+
 /** Directions link: the confirmed Google Maps link, or a search for the venue until then. */
-export const directionsUrl =
-  site.googleMapsUrl ||
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    hasAddress ? `${site.address.street}, ${site.address.locality} ${site.address.postalCode}` : site.locationLabel,
-  )}`;
+export const directionsUrl = site.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+/** Embedded Google map of the venue (no API key needed). */
+export const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`;
 
 export const nav = [
   { href: "/about", label: "About" },

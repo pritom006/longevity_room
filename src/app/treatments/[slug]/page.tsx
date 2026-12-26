@@ -57,6 +57,7 @@ export default async function TreatmentPage({ params }: Props) {
           { name: "Services", path: "/services" },
           { name: s.name, path: `/treatments/${s.slug}` },
         ]}
+        eyebrow={s.pillar}
         title={s.name}
         intro={s.summary}
         photo={{
@@ -99,7 +100,7 @@ export default async function TreatmentPage({ params }: Props) {
             </ol>
           </div>
           <div className="grid content-start gap-3 lg:gap-4">
-            <Reveal className="rounded-[24px] bg-forest p-8 lg:p-10">
+            <Reveal className="rounded-[24px] forest-glow p-8 lg:p-10">
               <p className="text-[14px] font-medium leading-5 text-cream/65">How it feels</p>
               <h3 className="mt-6 font-display text-[30px] leading-[1.15] text-cream">{s.feel.title}</h3>
               <p className="mt-3 text-cream/75">{s.feel.text}</p>

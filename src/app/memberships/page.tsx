@@ -24,6 +24,7 @@ export default function MembershipsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Memberships", path: "/memberships" }]}
+        eyebrow="Memberships"
         title="Make wellness a way of life."
         intro="A consistent approach to your health, not simply an occasional experience."
         photo={{
@@ -38,7 +39,7 @@ export default function MembershipsPage() {
       </PageHero>
 
       <section aria-labelledby="levels-heading" className="wrap py-24 lg:py-36">
-        <SectionHead id="levels-heading" title="Three ways to make it part of your week" />
+        <SectionHead id="levels-heading" eyebrow="Membership levels" title="Three ways to make it part of your week" />
         <div className="mt-12 lg:mt-16">
           <MembershipCards page />
         </div>
@@ -46,7 +47,8 @@ export default function MembershipsPage() {
 
       {/* How it works: three steps on a forest panel. */}
       <section aria-labelledby="how-heading" className="wrap pb-24 lg:pb-36">
-        <div className="rounded-[28px] bg-forest px-6 py-14 md:px-12 lg:px-16 lg:py-20">
+        <div className="rounded-[28px] forest-glow px-6 py-14 md:px-12 lg:px-16 lg:py-20">
+          <span className="eyebrow eyebrow-light mb-5">How it works</span>
           <h2 id="how-heading" className="max-w-[12em] font-display text-[clamp(34px,4.2vw,60px)] leading-[1.06] text-cream">
             Recovery, as part of your week.
           </h2>

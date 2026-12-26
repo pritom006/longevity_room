@@ -12,11 +12,12 @@ Someone on their phone in daylight, at home or on a break, deciding whether to t
 - `forest` buttons with `cream` #efe4d6 text on light grounds; `cream` buttons with forest text on photos and forest panels (9.9:1).
 - `sage-deep` #5f6f5b (brand sage #8a9a86 darkened to 4.8:1 on stone): step numbers and hover colour.
 - `sage` and `amber` #c49a5c only as small dots on forest panels. The client dislikes amber/brown in large areas.
+- `.forest-glow`: the brand surface, forest with a soft lighter centre like the client's Instagram graphics. Used for the homepage intro panel, the Services hero (`PageHero tone="forest"`), the memberships steps, the dark cards and the footer.
 - No red in the interface. The client said the infrared red "doesn't go" (24 Dec 2026) and asked to stick to the brand colours. Red appears only in the venue's own sauna photos.
 - `cream`, `sage`: type and detail on dark photo panels. `amber` appears only as the aesthetics dot in the homepage treatment ring.
 
 ## Type
-Belleza for display, sentence case, large (hero to 6rem). Figtree 400/500 for text and controls. No uppercase tracked labels and no eyebrows above headings. Steps: `.h-display`, `.h-section`, `.h-card`, `.lead`, `.label`, `.meta` in globals.css. The only capitals are the logo wordmark, which matches the lettering on the reception wall.
+Belleza for display, sentence case, large (hero to 6rem). Figtree 400/500 for text and controls. Headings stay in sentence case. Short spaced-capital labels (`.eyebrow`, Belleza 13px, 0.28em tracking, sage-deep; `.eyebrow-light` on forest) sit above major section headings, as in the client's Instagram graphics and the reception-wall lettering (added 26 Dec 2026). Never put one over a photo's lit sign. Steps: `.h-display`, `.h-section`, `.h-card`, `.lead`, `.label`, `.meta`, `.eyebrow` in globals.css.
 
 ## Shape
 - Photo panels: 28px radius, inset from the viewport edge. Cards: 16–24px. Controls: pills.

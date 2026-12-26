@@ -19,6 +19,7 @@ export default function BookingPage() {
     <>
       <PageHero
         crumbs={[{ name: "Book an experience", path: "/booking" }]}
+        eyebrow="Bookings"
         title="Book an experience"
         intro="Choose a treatment or assessment, pick a time and answer a few health questions."
       />

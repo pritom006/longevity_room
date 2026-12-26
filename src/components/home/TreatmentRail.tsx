@@ -43,9 +43,12 @@ export function TreatmentRail({ services }: { services: Service[] }) {
   return (
     <div>
       <div className="wrap flex items-end justify-between gap-6">
-        <h2 id="treatments-heading" className="max-w-[12em] font-display text-[clamp(36px,4.4vw,64px)] leading-[1.05] text-forest">
-          Discover your wellness experience.
-        </h2>
+        <div>
+          <span className="eyebrow mb-5">Our services</span>
+          <h2 id="treatments-heading" className="max-w-[12em] font-display text-[clamp(36px,4.4vw,64px)] leading-[1.05] text-forest">
+            Discover your wellness experience.
+          </h2>
+        </div>
         <div className="hidden shrink-0 gap-2 md:flex">
           <button type="button" className="round-btn" onClick={() => step(-1)} disabled={atStart} aria-label="Previous treatments">
             <Arrow flip />

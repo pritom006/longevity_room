@@ -19,6 +19,7 @@ export default function ContactPage() {
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
+        eyebrow="Contact"
         title="Get in touch"
         intro="Questions about a treatment, a membership or a group visit? Send us a message and we will reply as soon as we can."
       />
@@ -93,7 +94,7 @@ export default function ContactPage() {
               <span>
                 <span className="label block">Instagram</span>
                 <span className="mt-1 block text-[18px] leading-7 text-forest transition-colors duration-150 group-hover:text-sage-deep">
-                  @thelongevityroom
+                  @thelongevityroom_
                 </span>
               </span>
               <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="text-forest/60">

@@ -15,7 +15,7 @@ export function MembershipCards({ page = false }: { page?: boolean }) {
           <div
             id={page ? m.id : undefined}
             className={`flex h-full min-h-[300px] scroll-mt-32 flex-col rounded-[24px] p-8 lg:min-h-[360px] lg:p-10 ${
-              m.dark ? "bg-forest text-cream" : "sheet text-forest"
+              m.dark ? "forest-glow text-cream" : "sheet text-forest"
             }`}
           >
             <span className={`step-num text-[18px] ${m.dark ? "!text-cream/70" : ""}`}>0{i + 1}</span>
